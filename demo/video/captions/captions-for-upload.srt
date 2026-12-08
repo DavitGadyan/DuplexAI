@@ -1,0 +1,36 @@
+1
+00:00:06,326 --> 00:00:09,035
+You: Hello, what can you help me with today?
+
+2
+00:00:09,810 --> 00:00:15,990
+Duplex: Hi! I can help you review quarterly revenue data, search reports, or schedule meetings.
+
+3
+00:00:18,481 --> 00:00:24,001
+You: Compare the last three quarterly reports and explain why revenue declined.
+
+4
+00:00:25,490 --> 00:00:28,090
+Duplex: I'll compare the reports and explain the decline.
+
+5
+00:00:42,510 --> 00:00:47,106
+Duplex: Revenue dropped from Q1 to Q3, mainly because the enterprise segment saw a
+
+6
+00:00:47,106 --> 00:00:48,348
+Duplex: significant decline.
+
+7
+00:00:48,348 --> 00:00:53,130
+Duplex: This was caused by falling renewal rates and high churn as customers canceled
+
+8
+00:00:53,130 --> 00:00:55,428
+Duplex: subscriptions due to pricing changes.
+
+9
+00:00:55,428 --> 00:01:00,210
+Duplex: The result was a total loss of over one million dollars in recurring revenue.
+

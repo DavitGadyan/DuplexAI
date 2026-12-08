@@ -1,0 +1,40 @@
+{
+  "title": "DuplexAI",
+  "subtitle": "Talk to your business data. Instant answers, research in the background, sources for every claim.",
+  "tags": [
+    "Voice first",
+    "Answers with sources",
+    "Asks before it acts",
+    "Private: runs on your own hardware"
+  ],
+  "end_heading": "Measured results",
+  "results": [
+    {
+      "value": "0.65 s",
+      "label": "until the assistant starts answering after you stop talking"
+    },
+    {
+      "value": "11–17 s",
+      "label": "for the research agent to compare three quarterly reports and explain the decline, with cited sources"
+    },
+    {
+      "value": "14 / 14",
+      "label": "requests sent to the right action (answer, research, navigate, schedule)"
+    },
+    {
+      "value": "100%",
+      "label": "of delegated research tasks completed"
+    },
+    {
+      "value": "7× faster",
+      "label": "end-to-end than the first, CPU-only version"
+    },
+    {
+      "value": "0",
+      "label": "external AI services called: conversations stay in-house"
+    }
+  ],
+  "footnote": "Measured on recorded sessions and automated test runs, 8 December 2026.",
+  "footer": "",
+  "overlays": false
+}

@@ -1,0 +1,315 @@
+{
+  "turns": [
+    {
+      "id": "hello",
+      "text": "Hello. What can you help me with today?",
+      "speak_start": 1796739859.394,
+      "speak_end": 1796739861.501,
+      "transcript": "Hello, what can you help me with today?"
+    },
+    {
+      "id": "schedule",
+      "text": "Schedule a revenue review with the finance leads on Friday at ten.",
+      "speak_start": 1796739871.634,
+      "speak_end": 1796739876.235,
+      "transcript": "Schedule a revenue review with the finance leads on Friday at 10.",
+      "confirmation_shown": 1796739879.801362,
+      "task_end": 1796739888.966129
+    },
+    {
+      "id": "reports",
+      "text": "Open the reports page.",
+      "speak_start": 1796739903.865,
+      "speak_end": 1796739905.501,
+      "transcript": "Open the Reports page."
+    },
+    {
+      "id": "compare",
+      "text": "Compare the last three quarterly reports and explain why revenue declined.",
+      "speak_start": 1796739914.961,
+      "speak_end": 1796739919.88,
+      "transcript": "Compare the last three quarterly reports and explain why revenue declined.",
+      "task_end": 1796739937.3307955
+    }
+  ],
+  "narration": [
+    {
+      "file": "/home/dyada/Desktop/Github/DuplexAI/demo/tour/narr/n_intro.wav",
+      "started_at": 1796739844.6511137,
+      "duration": 6.890666666666666,
+      "text": "This is DuplexAI. Talk to your business data: it answers at once and researches in the background."
+    },
+    {
+      "file": "/home/dyada/Desktop/Github/DuplexAI/demo/tour/narr/n_workspace.wav",
+      "started_at": 1796739853.1727731,
+      "duration": 2.3253333333333335,
+      "text": "Your numbers, in one workspace."
+    },
+    {
+      "file": "/home/dyada/Desktop/Github/DuplexAI/demo/tour/narr/n_confirm.wav",
+      "started_at": 1796739880.3196712,
+      "duration": 2.6453333333333333,
+      "text": "Nothing happens without your approval."
+    },
+    {
+      "file": "/home/dyada/Desktop/Github/DuplexAI/demo/tour/narr/n_reports.wav",
+      "started_at": 1796739910.845153,
+      "duration": 2.026666666666667,
+      "text": "It moves around the app for you."
+    },
+    {
+      "file": "/home/dyada/Desktop/Github/DuplexAI/demo/tour/narr/n_task.wav",
+      "started_at": 1796739926.2613442,
+      "duration": 3.562666666666667,
+      "text": "Research runs in the background, so you can keep talking."
+    },
+    {
+      "file": "/home/dyada/Desktop/Github/DuplexAI/demo/tour/narr/n_tasks.wav",
+      "started_at": 1796739959.2599695,
+      "duration": 2.7946666666666666,
+      "text": "Every answer is tracked, with its sources."
+    },
+    {
+      "file": "/home/dyada/Desktop/Github/DuplexAI/demo/tour/narr/n_evals.wav",
+      "started_at": 1796739963.9576542,
+      "duration": 4.416,
+      "text": "Quality and response time are measured on every conversation."
+    }
+  ],
+  "steps": [
+    {
+      "kind": "narrate",
+      "t": 1796739844.6293917,
+      "spec": {
+        "id": "n_intro",
+        "text": "This is DuplexAI. Talk to your business data: it answers at once and researches in the background."
+      }
+    },
+    {
+      "kind": "scroll",
+      "t": 1796739851.8977284,
+      "spec": {
+        "to": 450
+      }
+    },
+    {
+      "kind": "narrate",
+      "t": 1796739853.171578,
+      "spec": {
+        "id": "n_workspace",
+        "text": "Your numbers, in one workspace."
+      }
+    },
+    {
+      "kind": "scroll",
+      "t": 1796739855.8514113,
+      "spec": {
+        "to": 0
+      }
+    },
+    {
+      "kind": "start_session",
+      "t": 1796739857.1387444,
+      "spec": {}
+    },
+    {
+      "kind": "speak",
+      "t": 1796739859.3805566,
+      "spec": {
+        "id": "hello",
+        "text": "Hello. What can you help me with today?",
+        "wait_for": "response"
+      }
+    },
+    {
+      "kind": "pause",
+      "t": 1796739870.8119168,
+      "spec": {
+        "s": 0.8
+      }
+    },
+    {
+      "kind": "speak",
+      "t": 1796739871.6123421,
+      "spec": {
+        "id": "schedule",
+        "text": "Schedule a revenue review with the finance leads on Friday at ten.",
+        "wait_for": "confirmation"
+      }
+    },
+    {
+      "kind": "narrate",
+      "t": 1796739880.3177412,
+      "spec": {
+        "id": "n_confirm",
+        "text": "Nothing happens without your approval."
+      }
+    },
+    {
+      "kind": "approve",
+      "t": 1796739883.3150692,
+      "spec": {}
+    },
+    {
+      "kind": "wait_task",
+      "t": 1796739884.060461,
+      "spec": {}
+    },
+    {
+      "kind": "pause",
+      "t": 1796739902.854639,
+      "spec": {
+        "s": 1.0
+      }
+    },
+    {
+      "kind": "speak",
+      "t": 1796739903.8550675,
+      "spec": {
+        "id": "reports",
+        "text": "Open the reports page.",
+        "wait_for": "response"
+      }
+    },
+    {
+      "kind": "pause",
+      "t": 1796739909.8422816,
+      "spec": {
+        "s": 1.0
+      }
+    },
+    {
+      "kind": "narrate",
+      "t": 1796739910.8432384,
+      "spec": {
+        "id": "n_reports",
+        "text": "It moves around the app for you."
+      }
+    },
+    {
+      "kind": "nav",
+      "t": 1796739913.2221248,
+      "spec": {
+        "name": "Conversation"
+      }
+    },
+    {
+      "kind": "pause",
+      "t": 1796739914.1429741,
+      "spec": {
+        "s": 0.8
+      }
+    },
+    {
+      "kind": "speak",
+      "t": 1796739914.943851,
+      "spec": {
+        "id": "compare",
+        "text": "Compare the last three quarterly reports and explain why revenue declined.",
+        "wait_for": "ack"
+      }
+    },
+    {
+      "kind": "narrate",
+      "t": 1796739926.2603958,
+      "spec": {
+        "id": "n_task",
+        "text": "Research runs in the background, so you can keep talking."
+      }
+    },
+    {
+      "kind": "wait_task",
+      "t": 1796739930.1764271,
+      "spec": {}
+    },
+    {
+      "kind": "pause",
+      "t": 1796739956.513169,
+      "spec": {
+        "s": 1.2
+      }
+    },
+    {
+      "kind": "nav",
+      "t": 1796739957.7143419,
+      "spec": {
+        "name": "Tasks"
+      }
+    },
+    {
+      "kind": "pause",
+      "t": 1796739958.6577094,
+      "spec": {
+        "s": 0.6
+      }
+    },
+    {
+      "kind": "narrate",
+      "t": 1796739959.2579727,
+      "spec": {
+        "id": "n_tasks",
+        "text": "Every answer is tracked, with its sources."
+      }
+    },
+    {
+      "kind": "nav",
+      "t": 1796739962.4057994,
+      "spec": {
+        "name": "Evaluations"
+      }
+    },
+    {
+      "kind": "pause",
+      "t": 1796739963.3544946,
+      "spec": {
+        "s": 0.6
+      }
+    },
+    {
+      "kind": "narrate",
+      "t": 1796739963.9560826,
+      "spec": {
+        "id": "n_evals",
+        "text": "Quality and response time are measured on every conversation."
+      }
+    },
+    {
+      "kind": "pause",
+      "t": 1796739968.7247937,
+      "spec": {
+        "s": 1.0
+      }
+    }
+  ],
+  "video_t0": 1796739842.7677486,
+  "page_ready": 1796739844.629378,
+  "end": 1796739969.727366,
+  "agent_audio": [
+    {
+      "file": "agent-0.webm",
+      "started_at": 1796739857.268
+    }
+  ],
+  "user_clips": [
+    {
+      "file": "/home/dyada/Desktop/Github/DuplexAI/demo/tour/user/hello.wav",
+      "started_at": 1796739859.394,
+      "duration": 2.112
+    },
+    {
+      "file": "/home/dyada/Desktop/Github/DuplexAI/demo/tour/user/schedule.wav",
+      "started_at": 1796739871.634,
+      "duration": 4.608
+    },
+    {
+      "file": "/home/dyada/Desktop/Github/DuplexAI/demo/tour/user/reports.wav",
+      "started_at": 1796739903.865,
+      "duration": 1.6426666666666667
+    },
+    {
+      "file": "/home/dyada/Desktop/Github/DuplexAI/demo/tour/user/compare.wav",
+      "started_at": 1796739914.961,
+      "duration": 4.928
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "turns": [
+    {
+      "id": "hello",
+      "text": "Hello. What can you help me with today?",
+      "speak_start": 1796731981.325,
+      "speak_end": 1796731983.434,
+      "transcript": "Hello, what can you help me with today?",
+      "response_end": 1796731986.10475,
+      "playback_end": 1796731990.9598432
+    },
+    {
+      "id": "compare",
+      "text": "Compare the last three quarterly reports and explain why revenue declined.",
+      "speak_start": 1796731993.48,
+      "speak_end": 1796731998.4,
+      "transcript": "Compare the last three quarterly reports and explain why revenue declined.",
+      "task_end": 1796732016.5889707,
+      "task_status": "task.completed",
+      "response_end": 1796732035.260999,
+      "playback_end": 1796732035.2959223
+    }
+  ],
+  "video_t0": 1796731976.7016509,
+  "page_ready": 1796731978.7987638,
+  "mic_on": 1796731979.807477,
+  "end": 1796732038.2971618,
+  "agent_audio": [
+    {
+      "file": "agent-0.webm",
+      "started_at": 1796731979.009
+    }
+  ],
+  "user_clips": [
+    {
+      "file": "/home/dyada/Desktop/Github/DuplexAI/demo/video/user/hello.wav",
+      "started_at": 1796731981.325,
+      "duration": 2.112
+    },
+    {
+      "file": "/home/dyada/Desktop/Github/DuplexAI/demo/video/user/compare.wav",
+      "started_at": 1796731993.48,
+      "duration": 4.928
+    }
+  ]
+}

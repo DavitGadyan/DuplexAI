@@ -1,0 +1,104 @@
+1
+00:00:03,822 --> 00:00:05,082
+This is DuplexAI.
+
+2
+00:00:05,082 --> 00:00:11,012
+Talk to your business data: it answers at once and researches in the background.
+
+3
+00:00:12,343 --> 00:00:14,969
+Your numbers, in one workspace.
+
+4
+00:00:18,565 --> 00:00:21,272
+You: Hello, what can you help me with today?
+
+5
+00:00:22,119 --> 00:00:27,889
+Duplex: Hello! I can help you analyze revenue data, find information in reports, or schedule
+
+6
+00:00:27,889 --> 00:00:28,439
+Duplex: reviews.
+
+7
+00:00:30,805 --> 00:00:36,006
+You: Schedule a revenue review with the finance leads on Friday at 10.
+
+8
+00:00:37,079 --> 00:00:37,899
+Duplex: I'll set that up.
+
+9
+00:00:39,490 --> 00:00:40,019
+Nothing happens without your approval.
+
+10
+00:00:40,019 --> 00:00:42,492
+Duplex: I need your approval before I continue.
+
+11
+00:00:42,492 --> 00:00:44,839
+Duplex: Say yes to confirm, or no to decline.
+
+12
+00:00:49,519 --> 00:00:53,856
+Duplex: I have scheduled a revenue review with the finance leads for Friday at 10.
+
+13
+00:00:53,856 --> 00:00:57,138
+Duplex: The meeting will cover quarterly revenue analysis notes.
+
+14
+00:00:57,138 --> 00:01:00,479
+Duplex: You can use the provided review ID to access the details.
+
+15
+00:01:03,036 --> 00:01:05,272
+You: Open the Reports page.
+
+16
+00:01:06,379 --> 00:01:07,439
+Duplex: Opening Reports.
+
+17
+00:01:10,016 --> 00:01:12,342
+It moves around the app for you.
+
+18
+00:01:14,132 --> 00:01:19,651
+You: Compare the last three quarterly reports and explain why revenue declined.
+
+19
+00:01:21,239 --> 00:01:23,839
+Duplex: I'll compare the reports and explain the decline.
+
+20
+00:01:25,432 --> 00:01:29,295
+Research runs in the background, so you can keep talking.
+
+21
+00:01:37,899 --> 00:01:42,338
+Duplex: Revenue fell by over one million dollars from the first quarter to the third
+
+22
+00:01:42,338 --> 00:01:47,654
+Duplex: quarter. This drop was mainly caused by a sharp decline in the Enterprise segment's renewal
+
+23
+00:01:47,654 --> 00:01:49,757
+Duplex: rate and significant customer churn.
+
+24
+00:01:49,757 --> 00:01:54,139
+Duplex: Pricing increases were the primary reason for many of these lost contracts.
+
+25
+00:01:58,431 --> 00:02:01,525
+Every answer is tracked, with its sources.
+
+26
+00:02:03,128 --> 00:02:07,844
+Quality and response time are measured on every conversation.
+

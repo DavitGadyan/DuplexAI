@@ -38,6 +38,3 @@ models/evaluation/**/results-*.json
 # Design-critic captures (screenshots); the CRITIQUE*.md reports are kept
 apps/web/verify/critique*/
 
-# demo recordings (scripts/demo_video)
-demo/video/
-demo/tour/

@@ -1,0 +1,44 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Ubuntu Sans,46,&H00FFFFFF,&H00FFFFFF,&H90000000,&H90000000,0,0,0,0,100,100,0,0,3,14,0,2,160,160,96,1
+Style: Badge,Ubuntu Sans,32,&H00FFFFFF,&H00FFFFFF,&H00A04E1F,&H00A04E1F,1,0,0,0,100,100,0,0,3,12,0,9,40,40,96,1
+Style: Task,Ubuntu Sans,32,&H00FFFFFF,&H00FFFFFF,&H00805A00,&H00805A00,1,0,0,0,100,100,0,0,3,12,0,9,40,40,170,1
+Style: Narr,Ubuntu Sans,44,&H00FFFFFF,&H00FFFFFF,&HB0402018,&HB0402018,0,1,0,0,100,100,0,0,3,16,0,2,160,160,96,1
+Style: Footer,Ubuntu Sans,24,&H00E6E6E6,&H00E6E6E6,&HA0000000,&HA0000000,0,0,0,0,100,100,0,0,3,8,0,1,24,24,18,1
+Style: Speed,Ubuntu Sans,30,&H00FFFFFF,&H00FFFFFF,&H00303030,&H00303030,1,0,0,0,100,100,0,0,3,10,0,3,40,40,18,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.82,0:00:05.08,Narr,,0,0,0,,This is DuplexAI.
+Dialogue: 0,0:00:05.08,0:00:11.01,Narr,,0,0,0,,Talk to your business data: it answers at once and researches in the background.
+Dialogue: 0,0:00:12.34,0:00:14.97,Narr,,0,0,0,,Your numbers, in one workspace.
+Dialogue: 0,0:00:18.56,0:00:21.27,Sub,,0,0,0,,{\c&HFFC46A&\b1}You{\b0\c&HFFFFFF&}   Hello, what can you help me with today?
+Dialogue: 0,0:00:22.12,0:00:27.89,Sub,,0,0,0,,{\c&H9BE38A&\b1}Duplex{\b0\c&HFFFFFF&}   Hello! I can help you analyze revenue data, find information in reports, or schedule
+Dialogue: 0,0:00:27.89,0:00:28.44,Sub,,0,0,0,,{\c&H9BE38A&\b1}Duplex{\b0\c&HFFFFFF&}   reviews.
+Dialogue: 0,0:00:30.80,0:00:36.01,Sub,,0,0,0,,{\c&HFFC46A&\b1}You{\b0\c&HFFFFFF&}   Schedule a revenue review with the finance leads on Friday at 10.
+Dialogue: 0,0:00:37.08,0:00:37.90,Sub,,0,0,0,,{\c&H9BE38A&\b1}Duplex{\b0\c&HFFFFFF&}   I'll set that up.
+Dialogue: 0,0:00:39.49,0:00:40.02,Narr,,0,0,0,,Nothing happens without your approval.
+Dialogue: 0,0:00:40.02,0:00:42.49,Sub,,0,0,0,,{\c&H9BE38A&\b1}Duplex{\b0\c&HFFFFFF&}   I need your approval before I continue.
+Dialogue: 0,0:00:42.49,0:00:44.84,Sub,,0,0,0,,{\c&H9BE38A&\b1}Duplex{\b0\c&HFFFFFF&}   Say yes to confirm, or no to decline.
+Dialogue: 0,0:00:49.52,0:00:53.86,Sub,,0,0,0,,{\c&H9BE38A&\b1}Duplex{\b0\c&HFFFFFF&}   I have scheduled a revenue review with the finance leads for Friday at 10.
+Dialogue: 0,0:00:53.86,0:00:57.14,Sub,,0,0,0,,{\c&H9BE38A&\b1}Duplex{\b0\c&HFFFFFF&}   The meeting will cover quarterly revenue analysis notes.
+Dialogue: 0,0:00:57.14,0:01:00.48,Sub,,0,0,0,,{\c&H9BE38A&\b1}Duplex{\b0\c&HFFFFFF&}   You can use the provided review ID to access the details.
+Dialogue: 0,0:01:03.04,0:01:05.27,Sub,,0,0,0,,{\c&HFFC46A&\b1}You{\b0\c&HFFFFFF&}   Open the Reports page.
+Dialogue: 0,0:01:06.38,0:01:07.44,Sub,,0,0,0,,{\c&H9BE38A&\b1}Duplex{\b0\c&HFFFFFF&}   Opening Reports.
+Dialogue: 0,0:01:10.02,0:01:12.34,Narr,,0,0,0,,It moves around the app for you.
+Dialogue: 0,0:01:14.13,0:01:19.65,Sub,,0,0,0,,{\c&HFFC46A&\b1}You{\b0\c&HFFFFFF&}   Compare the last three quarterly reports and explain why revenue declined.
+Dialogue: 0,0:01:21.24,0:01:23.84,Sub,,0,0,0,,{\c&H9BE38A&\b1}Duplex{\b0\c&HFFFFFF&}   I'll compare the reports and explain the decline.
+Dialogue: 0,0:01:25.43,0:01:29.29,Narr,,0,0,0,,Research runs in the background, so you can keep talking.
+Dialogue: 0,0:01:37.90,0:01:42.34,Sub,,0,0,0,,{\c&H9BE38A&\b1}Duplex{\b0\c&HFFFFFF&}   Revenue fell by over one million dollars from the first quarter to the third
+Dialogue: 0,0:01:42.34,0:01:47.65,Sub,,0,0,0,,{\c&H9BE38A&\b1}Duplex{\b0\c&HFFFFFF&}   quarter. This drop was mainly caused by a sharp decline in the Enterprise segment's renewal
+Dialogue: 0,0:01:47.65,0:01:49.76,Sub,,0,0,0,,{\c&H9BE38A&\b1}Duplex{\b0\c&HFFFFFF&}   rate and significant customer churn.
+Dialogue: 0,0:01:49.76,0:01:54.14,Sub,,0,0,0,,{\c&H9BE38A&\b1}Duplex{\b0\c&HFFFFFF&}   Pricing increases were the primary reason for many of these lost contracts.
+Dialogue: 0,0:01:58.43,0:02:01.53,Narr,,0,0,0,,Every answer is tracked, with its sources.
+Dialogue: 0,0:02:03.13,0:02:07.84,Narr,,0,0,0,,Quality and response time are measured on every conversation.
