@@ -4,7 +4,7 @@ import { useBackgroundTasks, useSessionState, useVoiceClient } from "@duplexai/r
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Icon } from "../ui/icons";
-import { Chip, KpiRow, PageHeader, RowItem, RowList, SectionHead, Segmented } from "../ui/primitives";
+import { Chip, IconChip, KpiRow, PageHeader, RowItem, RowList, SectionHead, Segmented } from "../ui/primitives";
 import { useUi } from "../voice/ui-store";
 
 export interface ReportMeta {
@@ -55,24 +55,28 @@ export function ReportsView({ reports }: { reports: ReportMeta[] }) {
 
   return (
     <>
-      <PageHeader title="Reports" subtitle="The document library the reasoning agent searches. Retrieval and reranking run on local models." />
-      <div className="grid gap-3 sm:grid-cols-3 xl:grid-cols-[minmax(0,2.55fr)_repeat(3,minmax(0,1fr))]">
+      <PageHeader title="Reports" icon={<Icon.reports size={20} />} subtitle="Searched and cited by the agent">
+        <div className="flex items-center gap-2">
+          <Link href="/" className="icon-btn" aria-label="Workspace" title="Workspace"><Icon.dashboard size={16} /></Link>
+          <Link href="/console/models" className="icon-btn" aria-label="Models" title="Models"><Icon.cpu size={16} /></Link>
+        </div>
+      </PageHeader>
+      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
         <div className="relative min-w-0 sm:col-span-3 xl:col-span-1">
           <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"><Icon.search size={16} /></span>
           <label htmlFor="report-search" className="sr-only">Filter reports, or ask the assistant</label>
           <input id="report-search" className="field !pl-10" placeholder="Filter reports, or type a question for the assistant" value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" />
         </div>
-        <button type="button" className="btn btn-primary is-teal" disabled={!connected} onClick={ask} title={connected ? undefined : "Start a voice session first"}>Ask the assistant</button>
-        <Link href="/" className="btn btn-light">Workspace</Link>
-        <Link href="/console/models" className="btn btn-light">Models</Link>
+        <button type="button" className="btn btn-primary is-teal inline-flex items-center gap-1.5" disabled={!connected} onClick={ask}
+          title={connected ? "Ask the assistant about this" : "Start a voice session first"}><Icon.brain size={15} /> Ask</button>
       </div>
 
       <div className="mt-4">
         <KpiRow items={[
-          { value: String(reports.length), label: "Documents indexed" },
-          { value: String(reports.reduce((n, r) => n + r.sections.length, 0)), label: "Sections", note: "citable units" },
-          { value: index ? `v${index.index_version}` : "–", label: "Index version", note: index?.embedding_model },
-          { value: String(totalCited), label: "Citations this session", note: totalCited ? "from completed tasks" : "none yet", noteTone: totalCited ? "teal" : "muted" },
+          { value: String(reports.length), label: "Documents", icon: <Icon.reports size={14} /> },
+          { value: String(reports.reduce((n, r) => n + r.sections.length, 0)), label: "Sections", icon: <Icon.layers size={14} /> },
+          { value: index ? `v${index.index_version}` : "–", label: "Index", note: index?.embedding_model, icon: <Icon.database size={14} /> },
+          { value: String(totalCited), label: "Citations", icon: <Icon.quote size={14} />, note: totalCited ? "this session" : undefined, noteTone: "teal" },
         ]} />
       </div>
 
@@ -83,9 +87,9 @@ export function ReportsView({ reports }: { reports: ReportMeta[] }) {
         </div>
       </SectionHead>
       {reports.length === 0 ? (
-        <div className="card p-6 text-sm text-muted">No documents are indexed for this project. Run <code className="mono text-ink">make seed</code> to ingest the demo corpus.</div>
+        <div className="card p-6 text-sm text-muted">No documents. Run <code className="mono text-ink">make seed</code>.</div>
       ) : shown.length === 0 ? (
-        <div className="card p-6 text-sm text-muted">No report matches “{query}”. Clear the filter, or send it to the assistant as a question.</div>
+        <div className="card p-6 text-sm text-muted">No match for “{query}”.</div>
       ) : (
         <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {shown.map((report) => {
@@ -96,22 +100,18 @@ export function ReportsView({ reports }: { reports: ReportMeta[] }) {
                 <div className="flex items-start gap-2.5">
                   <span className="mt-0.5 text-accent"><Icon.reports size={20} /></span>
                   <div className="min-w-0">
-                    <h3 className="text-[15px] font-medium leading-snug">{report.title.replace(/^Halden Systems /, "")}</h3>
+                    <h3 className="text-[15px] font-medium leading-snug" title={report.excerpt}>{report.title.replace(/^Halden Systems /, "")}</h3>
                     <div className="mt-1.5"><Chip>{KIND_LABEL[k]}</Chip></div>
                   </div>
                 </div>
-                <p className="mt-3 line-clamp-2 text-[13px] text-muted">{report.excerpt}</p>
-                <div className="mt-3 flex items-center justify-between text-[13px]">
-                  <span className="flex items-center gap-1.5"><Icon.tasks size={14} /> {report.sections.length} sections</span>
-                  <span className="flex items-center gap-1.5"><Icon.sessions size={14} /> ~{Math.max(1, Math.round(report.words / 220))} min read</span>
-                </div>
-                <div className="mt-1.5 flex items-center justify-between text-[13px]">
-                  <span className="flex items-center gap-1.5"><Icon.brain size={14} /> Cited by the agent</span>
-                  <span>{cited} {cited === 1 ? "time" : "times"}</span>
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-muted">
+                  <span className="flex items-center gap-1" title={`${report.sections.length} sections`}><Icon.layers size={14} /> {report.sections.length}</span>
+                  <span className="flex items-center gap-1" title="Reading time"><Icon.clock size={14} /> {Math.max(1, Math.round(report.words / 220))} min</span>
+                  <span className={`flex items-center gap-1 ${cited ? "text-accent2" : ""}`} title={`Cited by the agent ${cited} ${cited === 1 ? "time" : "times"} this session`}><Icon.quote size={14} /> {cited}</span>
                 </div>
                 <div className="meter mt-2" data-tone="teal" aria-hidden="true"><i style={{ width: `${(cited / maxCited) * 100}%` }} /></div>
                 <div className="mt-auto flex items-center gap-2 pt-4">
-                  <Link href={`/reports/${report.source_id}`} className="btn btn-primary flex-1">Open</Link>
+                  <Link href={`/reports/${report.source_id}`} className="btn btn-primary btn-sm flex-1 inline-flex items-center justify-center gap-1.5">Open <Icon.arrowUpRight size={14} /></Link>
                   <button type="button" className="icon-btn" aria-label={`Preview ${report.title}`} title="Preview" onClick={() => ui.openModal("source-viewer", { source_id: report.source_id })}><Icon.eye /></button>
                   <button type="button" className="icon-btn" disabled={!connected} aria-label={`Ask the assistant to summarise ${report.title}`} title="Ask the assistant to summarise"
                     onClick={() => client.sendText(`Summarise the document "${report.title}".`)}><Icon.brain /></button>
@@ -123,7 +123,7 @@ export function ReportsView({ reports }: { reports: ReportMeta[] }) {
       )}
 
       <SectionHead title="Cited in this session" />
-      <RowList empty="Nothing cited yet. When the reasoning agent finishes a task, the passages it relied on are listed here with a link to the exact section.">
+      <RowList empty={<span className="inline-flex items-center gap-2"><Icon.quote size={14} /> Nothing cited yet.</span>}>
         {recent.map((c) => (
           <RowItem key={c.key} icon={<Icon.reports size={18} />}
             title={`${c.title.replace(/^Halden Systems /, "")}${c.locator ? `: ${c.locator}` : ""}`}
@@ -139,34 +139,26 @@ export function ReportsView({ reports }: { reports: ReportMeta[] }) {
       <div className="mt-7 grid grid-cols-[minmax(0,1fr)] gap-x-7 gap-y-6 xl:grid-cols-2">
         <section aria-label="Retrieval index">
           <h2 className="mb-3 text-2xl font-medium">Retrieval index</h2>
-          <ul className="space-y-2">
-            {[
-              ["Embedding model", index?.embedding_model ?? "–", "Runs locally. Changing it creates a new index version."],
-              ["Vector size and metric", index ? `${index.dimension} dimensions, ${index.metric}` : "–", "Recorded with the index so vectors from two models are never mixed."],
-              ["Search", "Dense retrieval, then a cross-encoder rerank", "Both steps run on the private inference network."],
-            ].map(([label, value, note]) => (
-              <li key={label} className="card p-4">
-                <div className="flex flex-wrap items-baseline justify-between gap-2"><span className="text-[15px]">{label}</span><span className="mono text-ink/85">{value}</span></div>
-                <p className="mt-1 text-[13px] text-muted">{note}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="card flex flex-wrap gap-2 p-4">
+            <IconChip icon={<Icon.database size={12} />} title="Embedding model. Runs locally; changing it creates a new index version.">{index?.embedding_model ?? "–"}</IconChip>
+            <IconChip icon={<Icon.layers size={12} />} title="Vector size and metric, recorded with the index so vectors from two models are never mixed.">{index ? `${index.dimension}-d · ${index.metric}` : "–"}</IconChip>
+            <IconChip icon={<Icon.route size={12} />} title="Dense retrieval, then a cross-encoder rerank.">dense → rerank</IconChip>
+            <IconChip icon={<Icon.globeOff size={12} />} tone="ok" title="Both steps run on the private inference network.">local only</IconChip>
+          </div>
         </section>
         <section aria-label="Ask the reasoning agent">
           <h2 className="mb-3 text-2xl font-medium">Ask the reasoning agent</h2>
           <div className="card p-4">
-            <p className="flex items-start gap-2 rounded-xl bg-tint/[0.05] px-3 py-2.5 text-sm"><span className="mt-0.5 text-accent2"><Icon.brain size={16} /></span>I search these reports and answer with the sections I used. What should I look into?</p>
             <label htmlFor="assistant-question" className="sr-only">Question for the reasoning agent</label>
-            <textarea id="assistant-question" className="field mt-3 !h-24 resize-none py-3" placeholder="Example: what changed in enterprise renewals between the first and third quarter?" value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={400} />
-            <p className="mb-2 mt-3 text-[13px] text-muted">Quick suggestions</p>
-            <div className="flex flex-wrap gap-2">
+            <textarea id="assistant-question" className="field !h-20 resize-none py-3" placeholder="What changed in enterprise renewals?" value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={400} />
+            <div className="mt-3 flex flex-wrap gap-2">
               {["Why did enterprise revenue fall?", "What does the pricing memo commit to?", "How did support response times change?", "Summarise the Q3 report"].map((suggestion) => (
                 <button key={suggestion} type="button" className="chip hover:border-accent2 hover:text-accent2" onClick={() => setQuestion(suggestion)}>{suggestion}</button>
               ))}
             </div>
-            <button type="button" className="btn btn-primary is-teal mt-4 w-full" disabled={!connected || !question.trim()}
+            <button type="button" className="btn btn-primary is-teal mt-4 inline-flex w-full items-center justify-center gap-1.5" disabled={!connected || !question.trim()}
               onClick={() => { if (client.sendText(question)) { setQuestion(""); ui.toast({ level: "info", title: "Sent to the assistant", message: "Follow the task in the workspace or the conversation page." }); } }}>
-              {connected ? "Ask the reasoning agent" : "Start a voice session to ask"}
+              {connected ? <><Icon.brain size={15} /> Ask</> : <><Icon.micOff size={15} /> Start a session first</>}
             </button>
           </div>
         </section>

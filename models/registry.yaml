@@ -54,12 +54,36 @@ models:
     commercial_use_reviewed: false
     languages_tested: []
     streaming_mode: native
-    hardware_profiles: [gpu-16g, gpu-24g]
+    hardware_profiles: [gpu-24g]
     adapter: openai_compat
     endpoint_key: voice_llm
     capabilities: {streaming_output: true, structured_output: true, tool_calling: true}
     settings: {context: 8192, temperature: 0.3, max_tokens: 260}
     notes: Not yet run by the project. First measurement happens on the GPU host.
+
+  - model_id: qwen3.5-4b-q5km-voice
+    capability: voice_llm
+    model_family: Qwen3.5
+    checkpoint: Qwen3.5-4B (GGUF Q5_K_M, unsloth quantisation)
+    source_repo: unsloth/Qwen3.5-4B-GGUF
+    model_revision: e87f176479d0855a907a41277aca2f8ee7a09523
+    files:
+      - {name: Qwen3.5-4B-Q5_K_M.gguf, size: 3143656608, sha256: 8814232b85594dcd46c50e5b8b29324a7efe9e746edbe8a3d1df3d3fce7aad39}
+    weights_path: llm/qwen3.5-4b-q5km
+    runtime: llama.cpp
+    quantization: Q5_K_M
+    license_code: Apache-2.0
+    license_weights: Apache-2.0
+    license_url: https://huggingface.co/unsloth/Qwen3.5-4B-GGUF
+    commercial_use_reviewed: false
+    languages_tested: []
+    streaming_mode: native
+    hardware_profiles: [gpu-16g]
+    adapter: openai_compat
+    endpoint_key: voice_llm
+    capabilities: {streaming_output: true, structured_output: true, tool_calling: true}
+    settings: {context: 8192, temperature: 0.3, max_tokens: 260}
+    notes: Upgrade of the gpu-16g voice model (was qwen3-4b-q5km-voice). Qwen publishes no official Qwen3.5 GGUF; this is unsloth's quantisation of Qwen/Qwen3.5-4B.
 
   # -------------------------------------------------------------- reasoning LLM
   - model_id: qwen3-4b-q4km
@@ -102,12 +126,36 @@ models:
     commercial_use_reviewed: false
     languages_tested: []
     streaming_mode: native
-    hardware_profiles: [gpu-16g]
+    hardware_profiles: []  # was gpu-16g; replaced by qwen3.5-9b-q5km on 2026-12-08
     adapter: openai_compat
     endpoint_key: reasoning_llm
     capabilities: {streaming_output: true, structured_output: true, tool_calling: true}
     settings: {context: 16384, temperature: 0.2, max_tokens: 1200}
     notes: Not yet run by the project. First measurement happens on the GPU host.
+
+  - model_id: qwen3.5-9b-q5km
+    capability: reasoning_llm
+    model_family: Qwen3.5
+    checkpoint: Qwen3.5-9B (GGUF Q5_K_M, unsloth quantisation)
+    source_repo: unsloth/Qwen3.5-9B-GGUF
+    model_revision: 3885219b6810b007914f3a7950a8d1b469d598a5
+    files:
+      - {name: Qwen3.5-9B-Q5_K_M.gguf, size: 6577841376, sha256: dc2a39aef291f91a9116ad214058da0d86eb648743a124bd8c333787c4b9c91c}
+    weights_path: llm/qwen3.5-9b-q5km
+    runtime: llama.cpp
+    quantization: Q5_K_M
+    license_code: Apache-2.0
+    license_weights: Apache-2.0
+    license_url: https://huggingface.co/unsloth/Qwen3.5-9B-GGUF
+    commercial_use_reviewed: false
+    languages_tested: []
+    streaming_mode: native
+    hardware_profiles: [gpu-16g]
+    adapter: openai_compat
+    endpoint_key: reasoning_llm
+    capabilities: {streaming_output: true, structured_output: true, tool_calling: true}
+    settings: {context: 16384, temperature: 0.2, max_tokens: 1200}
+    notes: Upgrade of the gpu-16g reasoning model (was qwen3-8b-q5km). Qwen publishes no official Qwen3.5 GGUF; this is unsloth's quantisation of Qwen/Qwen3.5-9B.
 
   - model_id: qwen3-14b-q4km
     capability: reasoning_llm

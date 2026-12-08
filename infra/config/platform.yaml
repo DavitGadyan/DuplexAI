@@ -46,8 +46,8 @@ profiles:
     vad: silero-vad
     vad_fallback: webrtc-vad
   gpu-16g:
-    voice_llm: qwen3-4b-q5km-voice
-    reasoning_llm: qwen3-8b-q5km
+    voice_llm: qwen3.5-4b-q5km-voice
+    reasoning_llm: qwen3.5-9b-q5km
     stt: faster-whisper-large-v3-turbo
     tts: kokoro-82m-fp32
     embeddings: bge-m3-q4km

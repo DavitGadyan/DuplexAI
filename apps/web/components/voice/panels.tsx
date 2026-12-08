@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Icon } from "../ui/icons";
-import { Chip, Segmented, type Tone } from "../ui/primitives";
+import { Chip, Clamp, Segmented, type Tone } from "../ui/primitives";
 import { formatMs, formatTime } from "@/lib/format";
 import { endSession } from "./VoiceRoot";
 import { useUi } from "./ui-store";
@@ -14,9 +14,9 @@ import { useUi } from "./ui-store";
 type Mode = "hybrid" | "cascaded" | "native_v2v";
 
 const MODE_HELP: Record<Mode, string> = {
-  hybrid: "Voice agent answers at once and hands slow work to the reasoning agent.",
-  cascaded: "Speech to text, dialogue model, text to speech. No background agent.",
-  native_v2v: "Native speech-to-speech. Falls back if no local model is enabled.",
+  hybrid: "Instant replies + background research.",
+  cascaded: "STT → LLM → TTS, no background agent.",
+  native_v2v: "Speech-to-speech; falls back if unavailable.",
 };
 
 /* ------------------------------------------------------------------ session controls */
@@ -29,6 +29,23 @@ export function SessionControls({ compact = false }: { compact?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [startError, setStartError] = useState<string | null>(null);
   const live = session.status === "connected" || session.status === "connecting" || session.status === "reconnecting";
+  // While a session runs, the switch shows the mode that is running, not the one picked for the next session.
+  const effective = session.effectiveMode as string | null;
+  const liveMode = effective === "hybrid" || effective === "cascaded" || effective === "native_v2v" ? (effective as Mode) : null;
+  const listening = live && effective === "listener";
+  const restartAsHybrid = async () => {
+    setBusy(true);
+    const id = session.sessionId;
+    await session.disconnect();
+    await endSession(id);
+    setMode("hybrid");
+    try {
+      await client.enableAudioOutput().catch(() => undefined);
+      await session.connect({ mode: "hybrid", context: { page: pathname } });
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const start = async () => {
     setBusy(true);
@@ -61,7 +78,7 @@ export function SessionControls({ compact = false }: { compact?: boolean }) {
         <Chip tone={statusTone} live={session.status === "connected"}>{statusLabel}</Chip>
       </div>
       <div className={`flex flex-wrap items-center gap-2 ${compact ? "" : "justify-between"}`}>
-        <Segmented label="Execution mode" value={mode} onChange={setMode}
+        <Segmented label="Execution mode" value={live && liveMode ? liveMode : mode} onChange={setMode}
           options={[
             { value: "hybrid", label: "Hybrid", disabled: live, title: MODE_HELP.hybrid },
             { value: "cascaded", label: "Cascaded", disabled: live, title: MODE_HELP.cascaded },
@@ -74,6 +91,12 @@ export function SessionControls({ compact = false }: { compact?: boolean }) {
         )}
       </div>
       {!live && <p className="text-[13px] text-muted">{MODE_HELP[mode]}</p>}
+      {listening && (
+        <div role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-warn/40 bg-warn/10 px-3 py-2 text-[13px]">
+          <span className="inline-flex items-center gap-2"><Icon.ear size={15} /> Listener · silent: transcribes, never replies</span>
+          <button type="button" className="btn btn-primary btn-sm" onClick={restartAsHybrid} disabled={busy}>Talk instead</button>
+        </div>
+      )}
       {startError && <p role="alert" className="text-[13px] text-danger">{startError}</p>}
       {session.fallbackReason && live && (
         <p className="rounded-lg border border-warn/40 bg-warn/10 px-3 py-2 text-[13px]" role="status">
@@ -93,10 +116,12 @@ export function AgentCards() {
   const effectiveMode = useSessionState((s) => s.effectiveMode);
   const { active } = useBackgroundTasks();
   const connected = status === "connected";
-  const voice = !connected ? { label: "Offline", tone: "muted" as Tone } : { idle: { label: "Ready", tone: "ok" as Tone }, listening: { label: "Listening", tone: "accent" as Tone }, thinking: { label: "Thinking", tone: "accent" as Tone }, speaking: { label: "Speaking", tone: "accent" as Tone } }[agentState];
+  const voice = !connected ? { label: "Offline", tone: "muted" as Tone }
+    : effectiveMode === "listener" ? { label: "Listening only", tone: "warn" as Tone }
+    : { idle: { label: "Ready", tone: "ok" as Tone }, listening: { label: "Listening", tone: "accent" as Tone }, thinking: { label: "Thinking", tone: "accent" as Tone }, speaking: { label: "Speaking", tone: "accent" as Tone } }[agentState];
   const hybrid = effectiveMode === "hybrid" || effectiveMode === "listener";
   const reasoning = !connected ? { label: "Offline", tone: "muted" as Tone }
-    : !hybrid ? { label: "Not used in this mode", tone: "muted" as Tone }
+    : !hybrid ? { label: "Off in this mode", tone: "muted" as Tone }
     : active.length ? { label: `Working on ${active.length}`, tone: "teal" as Tone } : { label: "Idle", tone: "ok" as Tone };
   return (
     <section aria-label="Agents">
@@ -182,10 +207,10 @@ export function Conversation({ tall = false }: { tall?: boolean }) {
       <div className="card flex min-h-0 flex-1 flex-col p-3">
         <div ref={scroller} className={`flex-1 space-y-3 overflow-y-auto pr-1 ${tall ? "min-h-[380px] max-h-[56vh]" : "h-[250px]"}`} aria-live="polite" aria-label="Transcript">
           {session.transcript.length === 0 && !session.partial && (
-            <div className="grid h-full place-items-center px-6 text-center text-sm text-muted">
+            <div className={`grid h-full place-items-center px-6 text-center text-sm text-muted ${tall ? "min-h-[360px]" : "min-h-[230px]"}`}>
               {connected
-                ? "Turn the microphone on and ask something, or type below. Try: “Compare the last three quarterly reports and explain why revenue declined.”"
-                : "Start a session to talk to the assistant. Everything runs on local models."}
+                ? <span className="flex flex-col items-center gap-2"><Icon.mic size={22} className="text-accent" /><span>Turn the mic on and ask, or type.</span><span className="text-xs">Try: “Why did revenue decline?”</span></span>
+                : <span className="flex flex-col items-center gap-2"><Icon.chat size={22} /><span>Start a session to talk.</span></span>}
             </div>
           )}
           {session.transcript.map((entry) => (
@@ -224,9 +249,9 @@ function Bubble({ role, text, status, reason, at, ttfa }: { role: "user" | "assi
           {status === "interrupted" && <span className="ml-1 text-muted">(interrupted)</span>}
         </div>
         <div className="mt-1 text-[11px] text-muted">
-          {fromTask && "from the reasoning agent · "}
+          {fromTask && <span className="text-accent2">reasoning agent · </span>}
           {formatTime(at)}
-          {typeof ttfa === "number" && ` · first audio ${formatMs(ttfa)}`}
+          {typeof ttfa === "number" && <span title="Time from the end of your speech to the first audio of the reply"> · <Icon.bolt size={10} className="inline -mt-0.5" /> {formatMs(ttfa)}</span>}
         </div>
       </div>
     </div>
@@ -247,9 +272,9 @@ export function TaskCards({ limit = 4 }: { limit?: number }) {
   const shown = useMemo(() => tasks.filter((t) => t.kind === "research").slice(-limit).reverse(), [tasks, limit]);
   return (
     <section aria-label="Background tasks">
-      <h2 className="mb-2 text-base font-medium">Background tasks</h2>
+      <h2 className="mb-2 flex items-center gap-2 text-base font-medium"><Icon.brain size={15} className="text-accent2" /> Background tasks</h2>
       {shown.length === 0 ? (
-        <div className="card p-4 text-[13px] text-muted">Nothing delegated yet. Ask for something that needs documents or data and the reasoning agent picks it up here.</div>
+        <div className="card p-3 text-[13px] text-muted" title="Ask for something that needs documents or data; the reasoning agent picks it up here.">Nothing delegated yet.</div>
       ) : (
         <ul className="space-y-2">{shown.map((task) => (<TaskCard key={task.taskId} task={task} onCancel={() => cancelTask(task.taskId)} />))}</ul>
       )}
@@ -271,23 +296,25 @@ function TaskCard({ task, onCancel }: { task: TaskState; onCancel: () => void })
         </div>
         <Chip tone={tone}>{TASK_LABEL[task.status] ?? task.status}</Chip>
       </div>
-      {task.constraints.length > 0 && <p className="mt-1 pl-4 text-[13px] text-accent2">Refined: {task.constraints.join("; ")}</p>}
+      {task.constraints.length > 0 && <p className="mt-1 pl-4 text-[13px] text-accent2">+ {task.constraints.join("; ")}</p>}
       {running && (
         <div className="mt-2 pl-4">
           <div className="meter" data-tone="teal" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={task.progress?.percent ?? 0} aria-label="Task progress">
             <i style={{ width: `${task.progress?.percent ?? 4}%` }} />
           </div>
           <div className="mt-1.5 flex items-center justify-between gap-2">
-            <span className="text-[13px] text-muted">{task.progress?.message ?? "Waiting for the reasoning agent"}</span>
-            <button type="button" className="btn btn-ghost btn-sm !h-7 !px-2.5" onClick={onCancel}>Cancel</button>
+            <span className="text-[13px] text-muted">{task.progress?.message ?? "Waiting…"}</span>
+            <button type="button" className="icon-btn is-sm" onClick={onCancel} aria-label="Cancel task" title="Cancel task"><Icon.close size={14} /></button>
           </div>
         </div>
       )}
-      {task.status === "completed" && answer && <p className="mt-1 line-clamp-3 pl-4 text-[13px] text-muted">{answer}</p>}
-      {task.status === "failed" && <p className="mt-1 pl-4 text-[13px] text-danger">{error?.message ?? "The task failed."}</p>}
-      <p className="mt-1.5 pl-4 text-[11px] text-muted">
-        v{task.version}{task.staleVersions.length > 0 && ` · ${task.staleVersions.length} stale result discarded`}
-        {task.durationMs ? ` · ${formatMs(task.durationMs)}` : ""} · {formatTime(task.updatedAt)}
+      {task.status === "completed" && answer && <p className="mt-1 line-clamp-2 pl-4 text-[13px] text-muted" title={answer}>{answer}</p>}
+      {task.status === "failed" && <p className="mt-1 pl-4 text-[13px] text-danger">{error?.message ?? "Failed."}</p>}
+      <p className="mt-1.5 flex flex-wrap items-center gap-x-3 pl-4 text-[11px] text-muted">
+        <span>v{task.version}</span>
+        {task.staleVersions.length > 0 && <span title="Stale results discarded">{task.staleVersions.length} stale</span>}
+        {task.durationMs ? <span className="inline-flex items-center gap-1"><Icon.clock size={11} /> {formatMs(task.durationMs)}</span> : null}
+        <span>{formatTime(task.updatedAt)}</span>
       </p>
     </li>
   );
@@ -296,6 +323,13 @@ function TaskCard({ task, onCancel }: { task: TaskState; onCancel: () => void })
 /* ------------------------------------------------------------------ event log */
 
 const LOG_SKIP = new Set(["agent.response.delta", "transcript.partial", "agent.state"]);
+
+const EVENT_ICON: Record<string, (p: { size?: number }) => React.ReactNode> = {
+  "transcript.final": Icon.user, "agent.response.completed": Icon.wave, "agent.interrupted": Icon.stop, "audio.output.cancelled": Icon.stop,
+  "agent.delegate": Icon.brain, "task.progress": Icon.route, "task.completed": Icon.checkCircle, "task.failed": Icon.xCircle,
+  "task.superseded": Icon.refresh, "tool.completed": Icon.tools, "tool.requested": Icon.tools, "tool.denied": Icon.lock, "tool.failed": Icon.xCircle,
+  "agent.action": Icon.bolt, "agent.action.rejected": Icon.xCircle, "app.event": Icon.dashboard, error: Icon.alert, "listener.insight": Icon.ear,
+};
 
 function describe(event: DuplexEvent): { text: string; tone: Tone } {
   const p = event.payload as Record<string, unknown>;
@@ -329,19 +363,22 @@ export function EventLog({ rows = 7 }: { rows?: number }) {
   return (
     <section aria-label="Event log">
       <div className="mb-2 flex items-center justify-between">
-        <h2 className="text-base font-medium">Event log</h2>
-        {sessionId && <Link className="text-[13px] text-accent hover:underline" href={`/console/sessions/${sessionId}`}>Open timeline</Link>}
+        <h2 className="flex items-center gap-2 text-base font-medium"><Icon.sessions size={15} className="text-accent" /> Event log</h2>
+        {sessionId && <Link className="inline-flex items-center gap-1 text-[13px] text-accent hover:underline" href={`/console/sessions/${sessionId}`}>Timeline <Icon.arrowUpRight size={12} /></Link>}
       </div>
       <div className="card px-3 py-2">
-        {shown.length === 0 && <p className="py-2 text-[13px] text-muted">Events appear here as the session runs.</p>}
+        {shown.length === 0 && <p className="py-2 text-[13px] text-muted">No events yet.</p>}
         <ul>
           {shown.map((event) => {
             const d = describe(event);
+            const EventIcon = EVENT_ICON[event.event_type];
             return (
-              <li key={event.event_id} className="enter flex h-[30px] items-center justify-between gap-3">
+              <li key={event.event_id} className="enter flex h-[30px] items-center justify-between gap-3" title={event.event_type}>
                 <span className="mono flex-none text-muted">{formatTime(event.timestamp)}</span>
                 <span className="mono flex min-w-0 items-center gap-2">
-                  <span className="dot" data-tone={d.tone} style={{ width: 6, height: 6 }} />
+                  {EventIcon
+                    ? <span className="flex-none" style={{ color: `var(--color-${d.tone === "teal" ? "accent2" : d.tone === "muted" ? "muted" : d.tone})` }}><EventIcon size={13} /></span>
+                    : <span className="dot" data-tone={d.tone} style={{ width: 6, height: 6 }} />}
                   <span className="truncate">{d.text}</span>
                 </span>
               </li>
@@ -370,24 +407,26 @@ export function ResultCards() {
             </div>
             <div className="flex flex-none items-center gap-2">
               {/* Reported by the model about its own answer. Shown neutrally: it is not a measured accuracy. */}
-              {typeof card.confidence === "number" && <Chip tone={card.confidence < 0.4 ? "warn" : "muted"}>Model-reported confidence {Math.round(card.confidence * 100)}%</Chip>}
+              {typeof card.confidence === "number" && (
+                <span title="Model-reported confidence (not a measured accuracy)"><Chip tone={card.confidence < 0.4 ? "warn" : "muted"}><Icon.gauge size={12} /> {Math.round(card.confidence * 100)}%</Chip></span>
+              )}
               <button type="button" className="icon-btn is-sm" aria-label="Dismiss result" onClick={() => ui.dismissCard(card.cardId)}><Icon.close size={14} /></button>
             </div>
           </div>
-          <p className="mt-2 text-sm text-ink/90">{card.body}</p>
+          <Clamp lines={3} className="mt-2 text-sm text-ink/90">{card.body}</Clamp>
           {card.findings.length > 0 && (
             <ul className="mt-3 space-y-1.5">
               {card.findings.map((finding, i) => (
                 <li key={i} className="flex gap-2 text-sm">
                   <span className="dot mt-2" data-tone="teal" style={{ width: 5, height: 5 }} />
-                  <span>{finding.claim}{finding.evidence?.length ? <span className="text-muted"> ({finding.evidence.join("; ")})</span> : null}</span>
+                  <span title={finding.evidence?.length ? finding.evidence.join("; ") : undefined}>{finding.claim}</span>
                 </li>
               ))}
             </ul>
           )}
           {card.citations.length > 0 && (
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="text-[13px] text-muted">Sources</span>
+              <span className="inline-flex items-center gap-1 text-[13px] text-muted"><Icon.quote size={13} /> {card.citations.length}</span>
               {card.citations.map((c, i) => (
                 <button key={i} type="button" className="chip hover:border-accent2 hover:text-accent2" title={`Open ${c.title ?? c.source_id}`}
                   onClick={() => ui.openModal("source-viewer", { source_id: c.source_id, locator: c.locator ?? "" })}>
@@ -396,7 +435,7 @@ export function ResultCards() {
               ))}
             </div>
           )}
-          {card.followUp && <p className="mt-3 text-[13px] text-muted">Suggested follow-up: {card.followUp}</p>}
+          {card.followUp && <p className="mt-3 inline-flex items-center gap-1.5 text-[13px] text-muted"><Icon.route size={13} /> {card.followUp}</p>}
         </article>
       ))}
     </div>

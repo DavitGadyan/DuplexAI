@@ -9,7 +9,7 @@
     },
     "licenses_accepted": true,
     "model_revision": "2d48f1737679ad900d5c26c5aad5410e9c70fdca",
-    "verified_at": "2026-12-08T01:17:36+00:00"
+    "verified_at": "2026-12-08T11:29:22+00:00"
   },
   "bge-reranker-v2-m3-q4km": {
     "files": {
@@ -21,7 +21,7 @@
     },
     "licenses_accepted": true,
     "model_revision": "3093af03b1a635e67b084b1d8c03c5f5e020fd05",
-    "verified_at": "2026-12-08T01:18:16+00:00"
+    "verified_at": "2026-12-08T11:30:02+00:00"
   },
   "faster-whisper-base": {
     "files": {
@@ -50,22 +50,54 @@
     "model_revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
     "verified_at": "2026-12-08T01:18:31+00:00"
   },
+  "faster-whisper-large-v3-turbo": {
+    "files": {
+      "config.json": {
+        "sha256": "b0253ea6c0d3bea6b1e19e91a02acfd3b53f4467362efcb5a3e6b16c9b3a9b7e",
+        "sha256_source": "computed_on_first_download",
+        "size": 2263
+      },
+      "model.bin": {
+        "sha256": "e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da",
+        "sha256_source": "registry",
+        "size": 1617884929
+      },
+      "preprocessor_config.json": {
+        "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+        "sha256_source": "computed_on_first_download",
+        "size": 340
+      },
+      "tokenizer.json": {
+        "sha256": "297b13372ac43916285644fb9687add3cc62ee2a1adb60da3dc25cc94c1871fd",
+        "sha256_source": "computed_on_first_download",
+        "size": 2710337
+      },
+      "vocabulary.json": {
+        "sha256": "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1",
+        "sha256_source": "computed_on_first_download",
+        "size": 1068114
+      }
+    },
+    "licenses_accepted": true,
+    "model_revision": "4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
+    "verified_at": "2026-12-08T11:32:31+00:00"
+  },
   "kokoro-82m-fp32": {
     "files": {
       "kokoro-v1.0.onnx": {
         "sha256": "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5",
-        "sha256_source": "computed_on_first_download",
+        "sha256_source": "registry",
         "size": 325532387
       },
       "voices-v1.0.bin": {
         "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
-        "sha256_source": "computed_on_first_download",
+        "sha256_source": "registry",
         "size": 28214398
       }
     },
     "licenses_accepted": true,
     "model_revision": "model-files-v1.0",
-    "verified_at": "2026-12-08T01:19:28+00:00"
+    "verified_at": "2026-12-08T11:34:59+00:00"
   },
   "qwen3-1.7b-q8": {
     "files": {
@@ -91,6 +123,30 @@
     "model_revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
     "verified_at": "2026-12-08T01:26:16+00:00"
   },
+  "qwen3.5-4b-q5km-voice": {
+    "files": {
+      "Qwen3.5-4B-Q5_K_M.gguf": {
+        "sha256": "8814232b85594dcd46c50e5b8b29324a7efe9e746edbe8a3d1df3d3fce7aad39",
+        "sha256_source": "registry",
+        "size": 3143656608
+      }
+    },
+    "licenses_accepted": true,
+    "model_revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+    "verified_at": "2026-12-08T11:39:50+00:00"
+  },
+  "qwen3.5-9b-q5km": {
+    "files": {
+      "Qwen3.5-9B-Q5_K_M.gguf": {
+        "sha256": "dc2a39aef291f91a9116ad214058da0d86eb648743a124bd8c333787c4b9c91c",
+        "sha256_source": "registry",
+        "size": 6577841376
+      }
+    },
+    "licenses_accepted": true,
+    "model_revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+    "verified_at": "2026-12-08T11:51:00+00:00"
+  },
   "silero-vad": {
     "files": {
       "onnx/model.onnx": {
@@ -101,6 +157,6 @@
     },
     "licenses_accepted": true,
     "model_revision": "e71cae966052b992a7eca6b17738916ce0eca4ec",
-    "verified_at": "2026-12-08T01:26:17+00:00"
+    "verified_at": "2026-12-08T11:51:01+00:00"
   }
 }

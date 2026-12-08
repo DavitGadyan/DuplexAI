@@ -51,6 +51,18 @@ export const Icon = {
   link: (p: IconProps) => (<Svg {...p}><path {...stroke} d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1" /></Svg>),
   play: (p: IconProps) => (<Svg {...p}><path d="M7 4.500v15a1 1 0 0 0 1.500.900l12-7.500a1 1 0 0 0 0-1.700l-12-7.500A1 1 0 0 0 7 4.500Z" /></Svg>),
   refresh: (p: IconProps) => (<Svg {...p}><path {...stroke} d="M20 11a8 8 0 0 0-14.500-4M4 5v4h4m-4 4a8 8 0 0 0 14.500 4M20 19v-4h-4" /></Svg>),
+  clock: (p: IconProps) => (<Svg {...p}><circle {...stroke} cx="12" cy="12" r="9" /><path {...stroke} d="M12 7v5l3 2" /></Svg>),
+  bolt: (p: IconProps) => (<Svg {...p}><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" /></Svg>),
+  gauge: (p: IconProps) => (<Svg {...p}><path {...stroke} d="M4 17a8 8 0 1 1 16 0M12 17l4-6" /><circle cx="12" cy="17" r="1.6" /></Svg>),
+  lock: (p: IconProps) => (<Svg {...p}><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1Zm2 0h6V7a3 3 0 0 0-6 0v3Z" /></Svg>),
+  database: (p: IconProps) => (<Svg {...p}><ellipse {...stroke} cx="12" cy="5.5" rx="7.5" ry="3" /><path {...stroke} d="M4.5 5.5v13c0 1.7 3.400 3 7.500 3s7.500-1.300 7.500-3v-13M4.5 12c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3" /></Svg>),
+  layers: (p: IconProps) => (<Svg {...p}><path {...stroke} d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" /></Svg>),
+  globeOff: (p: IconProps) => (<Svg {...p}><circle {...stroke} cx="12" cy="12" r="9" /><path {...stroke} d="M3 12h18M12 3c2.500 2.500 3.500 5.500 3.500 9s-1 6.500-3.500 9c-2.500-2.500-3.500-5.500-3.500-9S9.500 5.500 12 3ZM4 4l16 16" /></Svg>),
+  checkCircle: (p: IconProps) => (<Svg {...p}><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.200 14.400-4.200-4.200 1.400-1.400 2.800 2.800 5.600-5.600 1.400 1.400-7 7Z" /></Svg>),
+  xCircle: (p: IconProps) => (<Svg {...p}><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm3.500 5.100 1.400 1.400L13.400 12l3.500 3.500-1.400 1.400-3.500-3.500-3.500 3.500-1.400-1.400 3.500-3.500-3.500-3.500 1.400-1.400 3.500 3.500 3.500-3.500Z" /></Svg>),
+  quote: (p: IconProps) => (<Svg {...p}><path d="M4 11a5 5 0 0 1 5-5v2a3 3 0 0 0-3 3h3v7H4v-7Zm10 0a5 5 0 0 1 5-5v2a3 3 0 0 0-3 3h3v7h-5v-7Z" /></Svg>),
+  route: (p: IconProps) => (<Svg {...p}><circle cx="6" cy="18" r="2.500" /><circle cx="18" cy="6" r="2.500" /><path {...stroke} d="M8.500 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.500" /></Svg>),
+  memory: (p: IconProps) => (<Svg {...p}><path d="M3 7h18v10H3V7Zm3 2v6h2V9H6Zm4 0v6h2V9h-2Zm4 0v6h2V9h-2ZM5 18h2v2H5v-2Zm4 0h2v2H9v-2Zm4 0h2v2h-2v-2Zm4 0h2v2h-2v-2Z" /></Svg>),
 };
 
 export function Logo({ size = 28 }: { size?: number }) {

@@ -217,6 +217,12 @@ services:
       - "${VOICE_LLM_PARALLEL:-1}"
       - --n-gpu-layers
       - "${LLM_GPU_LAYERS:-0}"
+      - --flash-attn
+      - "${LLM_FLASH_ATTN:-auto}"
+      - --cache-type-k
+      - "${LLM_KV_TYPE:-f16}"
+      - --cache-type-v
+      - "${LLM_KV_TYPE:-f16}"
       - --jinja
       - --reasoning-budget
       - "0"
@@ -250,6 +256,12 @@ services:
       - "${REASONING_LLM_PARALLEL:-1}"
       - --n-gpu-layers
       - "${LLM_GPU_LAYERS:-0}"
+      - --flash-attn
+      - "${LLM_FLASH_ATTN:-auto}"
+      - --cache-type-k
+      - "${LLM_KV_TYPE:-f16}"
+      - --cache-type-v
+      - "${LLM_KV_TYPE:-f16}"
       - --jinja
       - --reasoning-budget
       - "0"

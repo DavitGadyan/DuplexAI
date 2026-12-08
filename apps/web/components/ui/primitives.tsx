@@ -1,17 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Icon } from "./icons";
 
 export type Tone = "accent" | "teal" | "ok" | "warn" | "danger" | "info" | "muted";
 
-export function PageHeader({ title, subtitle, children }: { title: string; subtitle: string; children?: ReactNode }) {
+/** Title plus, at most, one short line (keep it under ~8 words). */
+export function PageHeader({ title, subtitle, icon, children }: { title: string; subtitle?: string; icon?: ReactNode; children?: ReactNode }) {
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-[32px] font-bold sm:text-[40px]">{title}</h1>
-        <p className="mt-2 text-[15px] text-muted">{subtitle}</p>
+        <h1 className="flex items-center gap-3 text-[32px] font-bold sm:text-[40px]">
+          {icon && <span className="grid h-10 w-10 place-items-center rounded-xl border border-stroke bg-tint/5 text-accent">{icon}</span>}
+          {title}
+        </h1>
+        {subtitle && <p className="mt-2 text-[15px] text-muted">{subtitle}</p>}
       </div>
       {children}
     </header>
@@ -35,6 +39,8 @@ export function SectionHead({ title, href, linkLabel = "View all", children }: {
 
 export interface Kpi {
   id?: string;
+  /** Small icon shown before the label. */
+  icon?: ReactNode;
   value: string;
   label: string;
   note?: string;
@@ -62,7 +68,10 @@ export function KpiRow({ items }: { items: Kpi[] }) {
                 </span>
               )}
             </div>
-            <div className="mt-3 text-[13px] text-muted">{kpi.label}</div>
+            <div className="mt-3 flex items-center gap-1.5 text-[13px] text-muted">
+              {kpi.icon && <span className="text-accent" aria-hidden="true">{kpi.icon}</span>}
+              {kpi.label}
+            </div>
           </>
         );
         const className = "card flex min-h-[100px] min-w-0 flex-col items-stretch p-4 text-left transition-[border-color,box-shadow] duration-200";
@@ -278,5 +287,42 @@ export function RowItem({ icon, title, meta, chips, actions }: { icon: ReactNode
       </div>
       {actions && <div className="flex flex-none items-center gap-2">{actions}</div>}
     </li>
+  );
+}
+
+/** A chip with a leading icon; `title` carries the long explanation as a tooltip. */
+export function IconChip({ icon, children, tone, title }: { icon?: ReactNode; children: ReactNode; tone?: Tone; title?: string }) {
+  return (
+    <span className="chip inline-flex items-center gap-1" data-tone={tone} title={title}>
+      {icon && <span aria-hidden="true" className="inline-flex">{icon}</span>}
+      {children}
+    </span>
+  );
+}
+
+/** Long text cut to a few lines, with a toggle. Use for answers, personas and descriptions. */
+export function Clamp({ children, lines = 2, className = "" }: { children: ReactNode; lines?: 1 | 2 | 3; className?: string }) {
+  const [open, setOpen] = useState(false);
+  const clamp = lines === 1 ? "line-clamp-1" : lines === 2 ? "line-clamp-2" : "line-clamp-3";
+  return (
+    <div className={className}>
+      <div className={open ? "" : clamp}>{children}</div>
+      <button type="button" className="mt-1 text-xs text-accent hover:underline" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
+        {open ? "Less" : "More"}
+      </button>
+    </div>
+  );
+}
+
+/** Section that starts folded: a one-line summary, details on demand. */
+export function Fold({ summary, children, defaultOpen = false }: { summary: ReactNode; children: ReactNode; defaultOpen?: boolean }) {
+  return (
+    <details className="card group" open={defaultOpen}>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-sm">
+        <span className="flex items-center gap-2">{summary}</span>
+        <Icon.chevronRight size={16} className="text-muted transition-transform group-open:rotate-90" />
+      </summary>
+      <div className="border-t border-stroke p-4">{children}</div>
+    </details>
   );
 }

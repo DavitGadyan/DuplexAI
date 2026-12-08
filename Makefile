@@ -4,7 +4,9 @@ PROFILE ?= cpu-dev
 COMPOSE_DIR := infra/docker
 ENVFILES := --env-file .env --env-file $(COMPOSE_DIR)/profiles/$(PROFILE).env
 DC := docker compose -f $(COMPOSE_DIR)/compose.yaml $(ENVFILES)
-DC_GPU := docker compose -f $(COMPOSE_DIR)/compose.yaml -f $(COMPOSE_DIR)/compose.gpu.yaml $(ENVFILES)
+# compose.gpu-runtime.yaml uses the `nvidia` runtime instead of CDI device requests (Docker snap).
+DUPLEX_GPU_OVERRIDE ?= compose.gpu.yaml
+DC_GPU := docker compose -f $(COMPOSE_DIR)/compose.yaml -f $(COMPOSE_DIR)/$(DUPLEX_GPU_OVERRIDE) $(ENVFILES)
 DC_MOCK := docker compose -f $(COMPOSE_DIR)/compose.yaml --env-file .env --env-file $(COMPOSE_DIR)/profiles/mock.env
 RUN := $(DC) run --rm --no-deps
 # Host-side Python. The extras are named so that a fresh checkout works without a separate `uv sync`.

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/ui/icons";
-import { Chip, ErrorNotice, KpiRow, PageHeader, SectionHead } from "@/components/ui/primitives";
+import { Chip, ErrorNotice, IconChip, KpiRow, PageHeader, SectionHead } from "@/components/ui/primitives";
 import { formatDateTime, formatMs, formatTime } from "@/lib/format";
 import { EventTimeline, type StoredEvent } from "@/components/workspace/EventTimeline";
 import { api, load } from "@/lib/server/api";
@@ -37,32 +37,35 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
 
   return (
     <>
-      <Link href="/console/sessions" className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-ink"><Icon.chevronLeft size={14} /> All sessions</Link>
-      <PageHeader title="Session timeline" subtitle={`${session.session_id} · started ${formatDateTime(session.created_at)}`}>
+      <Link href="/console/sessions" className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-ink"><Icon.chevronLeft size={14} /> Sessions</Link>
+      <PageHeader title="Session" icon={<Icon.sessions size={22} />} subtitle={formatDateTime(session.created_at)}>
         <div className="flex flex-wrap items-center gap-2">
           <Chip tone={session.status === "active" ? "ok" : "muted"} live={session.status === "active"}>{session.status}</Chip>
-          <Chip>{session.effective_mode}</Chip>
-          {session.mode !== session.effective_mode && <Chip tone="warn">fallback from {session.mode}</Chip>}
-          <Chip tone="muted">profile {session.provider_refs.profile ?? "–"}</Chip>
+          <IconChip icon={<Icon.route size={12} />}>{session.effective_mode}</IconChip>
+          {session.mode !== session.effective_mode && <Chip tone="warn">from {session.mode}</Chip>}
+          <IconChip tone="muted" icon={<Icon.cpu size={12} />} title="Hardware profile">{session.provider_refs.profile ?? "–"}</IconChip>
+          <span className="mono text-muted" title={session.session_id}>…{session.session_id.slice(-6)}</span>
         </div>
       </PageHeader>
       <KpiRow items={[
-        { value: String(turns.length), label: "Turns", note: interrupted ? `${interrupted} interrupted` : undefined, noteTone: "warn" },
-        { value: formatMs(median(ttfa)), label: "Median time to first audio", note: ttfa.length ? `${ttfa.length} replies` : "no spoken replies" },
-        { value: String(tasks.length), label: "Background tasks", note: tasks.length ? `${tasks.filter((t) => t.status === "completed").length} completed` : undefined, noteTone: "teal" },
-        { value: String(events.length), label: "Persisted events", note: session.end_reason ? session.end_reason.replaceAll("_", " ") : undefined },
+        { value: String(turns.length), label: "Turns", icon: <Icon.chat size={14} />, note: interrupted ? `${interrupted} interrupted` : undefined, noteTone: "warn" },
+        { value: formatMs(median(ttfa)), label: "First audio p50", icon: <Icon.bolt size={14} />, note: ttfa.length ? `${ttfa.length} replies` : "none spoken" },
+        { value: String(tasks.length), label: "Tasks", icon: <Icon.brain size={14} />, note: tasks.length ? `${tasks.filter((t) => t.status === "completed").length} done` : undefined, noteTone: "teal" },
+        { value: String(events.length), label: "Events", icon: <Icon.layers size={14} />, note: session.end_reason ? session.end_reason.replaceAll("_", " ") : undefined },
       ]} />
 
       <div className="grid gap-x-7 2xl:grid-cols-2">
         <div>
           <SectionHead title="Transcript" />
           <ol className="card max-h-[420px] space-y-3 overflow-y-auto p-4">
-            {turns.length === 0 && <li className="py-6 text-center text-sm text-muted">No turns were recorded.</li>}
+            {turns.length === 0 && <li className="py-6 text-center text-sm text-muted">No turns.</li>}
             {turns.map((turn) => (
               <li key={turn.turn_id} className="flex gap-3 text-sm">
                 <span className="mono w-[62px] flex-none pt-0.5 text-muted">{formatTime(turn.started_at)}</span>
-                <span className={`w-[70px] flex-none ${turn.role === "assistant" ? "text-accent" : "text-ink"}`}>{turn.role}</span>
-                <span className="min-w-0">{turn.text}{turn.status === "interrupted" && <span className="text-muted"> (interrupted: only this part was heard)</span>}</span>
+                <span className={`flex-none pt-0.5 ${turn.role === "assistant" ? "text-accent" : "text-ink"}`} title={turn.role}>
+                  {turn.role === "assistant" ? <Icon.wave size={15} /> : <Icon.user size={15} />}<span className="sr-only">{turn.role}</span>
+                </span>
+                <span className="min-w-0">{turn.text}{turn.status === "interrupted" && <span className="text-muted" title="Only this part was heard"> (cut)</span>}</span>
               </li>
             ))}
           </ol>
@@ -70,7 +73,7 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
         <div>
           <SectionHead title="Reply latency" />
           <div className="card max-h-[420px] overflow-y-auto p-4">
-            {assistant.length === 0 && <p className="py-6 text-center text-sm text-muted">No agent replies in this session.</p>}
+            {assistant.length === 0 && <p className="py-6 text-center text-sm text-muted">No replies.</p>}
             <ul className="space-y-3">
               {assistant.map((turn) => {
                 const m = turn.metrics;
@@ -81,7 +84,7 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
                   <li key={turn.turn_id}>
                     <p className="mb-1 truncate text-[13px] text-muted">{turn.text || "(no text)"}</p>
                     <div className="grid grid-cols-[130px_1fr_64px] items-center gap-x-3 gap-y-1 text-[12px]">
-                      <span className="text-muted">Model first token</span>{bar(m.llm_first_token_ms, "var(--color-series-3)")}<span className="mono text-right">{formatMs(m.llm_first_token_ms)}</span>
+                      <span className="text-muted">First token</span>{bar(m.llm_first_token_ms, "var(--color-series-3)")}<span className="mono text-right">{formatMs(m.llm_first_token_ms)}</span>
                       <span className="text-muted">First audio</span>{bar(m.tts_first_audio_ms, "var(--color-series-1)")}<span className="mono text-right">{formatMs(m.tts_first_audio_ms)}</span>
                       <span className="text-muted">Whole reply</span>{bar(m.total_ms, "color-mix(in srgb, var(--color-tint) 50%, transparent)")}<span className="mono text-right">{formatMs(m.total_ms)}</span>
                     </div>
@@ -89,12 +92,12 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
                 );
               })}
             </ul>
-            {assistant.length > 0 && <p className="mt-3 text-[12px] text-muted">Measured from the start of the reply. “Whole reply” includes playback time.</p>}
+            {assistant.length > 0 && <p className="mt-3 text-[12px] text-muted" title="Measured from the start of the reply; whole reply includes playback.">From reply start · incl. playback</p>}
           </div>
         </div>
       </div>
 
-      <SectionHead title="Event timeline" />
+      <SectionHead title="Events" />
       <EventTimeline events={events} />
     </>
   );

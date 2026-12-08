@@ -18,10 +18,10 @@ export default async function ReportPage({ params, searchParams }: { params: Pro
   return (
     <>
       <Link href="/reports" className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-ink"><Icon.chevronLeft size={14} /> All reports</Link>
-      <PageHeader title={doc.title.replace(/^Halden Systems /, "")} subtitle={`${doc.source_id} · demonstration data for a fictional company`} />
+      <PageHeader title={doc.title.replace(/^Halden Systems /, "")} icon={<Icon.reports size={20} />} subtitle={`${sections.length} sections · demo data`} />
       <div className="grid gap-6 xl:grid-cols-[220px_minmax(0,68ch)]">
         <nav aria-label="Sections" className="card h-fit p-3 xl:sticky xl:top-[calc(var(--topbar-h)+28px)]">
-          <p className="px-2 pb-1 text-[13px] text-muted">Sections</p>
+          <p className="flex items-center gap-1.5 px-2 pb-1 text-[13px] text-muted"><Icon.layers size={13} /> Sections</p>
           <ul>
             {sections.map((s) => (
               <li key={s}>

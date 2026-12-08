@@ -21,8 +21,8 @@ Defined in `infra/config/platform.yaml`, with container settings in `infra/docke
 
 | Capability | `cpu-dev` | `gpu-16g` | `gpu-24g` |
 |---|---|---|---|
-| Voice dialogue | Qwen3-1.7B Q8 | Qwen3-4B Q5_K_M | Qwen3-4B Q5_K_M |
-| Reasoning | Qwen3-4B Q4_K_M | Qwen3-8B Q5_K_M | Qwen3-14B Q4_K_M |
+| Voice dialogue | Qwen3-1.7B Q8 | Qwen3.5-4B Q5_K_M | Qwen3-4B Q5_K_M |
+| Reasoning | Qwen3-4B Q4_K_M | Qwen3.5-9B Q5_K_M | Qwen3-14B Q4_K_M |
 | Speech to text | faster-whisper base, int8 | large-v3-turbo, float16 | large-v3-turbo, float16 |
 | Text to speech | Kokoro-82M ONNX | Kokoro-82M ONNX (CPU) | Kokoro-82M ONNX (CPU) |
 | Embeddings | BGE-M3 Q4_K_M | BGE-M3 (CPU) | BGE-M3 (GPU) |

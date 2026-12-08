@@ -4,7 +4,7 @@ import { useSessionState, useVoiceClient, useVoiceSession } from "@duplexai/reac
 import { useState, type FormEvent } from "react";
 import { WithRail } from "../shell/Shell";
 import { Icon } from "../ui/icons";
-import { Chip, NoteBox, PageHeader, Stepper, Toggle } from "../ui/primitives";
+import { Chip, IconChip, PageHeader, Stepper, Toggle } from "../ui/primitives";
 import { formatTime } from "@/lib/format";
 import { Waveform } from "../voice/panels";
 import { endSession } from "../voice/VoiceRoot";
@@ -61,19 +61,19 @@ export function ListenerView() {
   const rail = (
     <>
       <section aria-label="Running summary">
-        <h2 className="mb-2 text-base font-medium">{latest?.final ? "Final summary" : "Running summary"}</h2>
+        <h2 className="mb-2 flex items-center gap-2 text-base font-medium"><Icon.brain size={15} className="text-accent2" /> {latest?.final ? "Final summary" : "Running summary"}</h2>
         <div className="card p-4 text-sm" aria-live="polite">
-          {latest ? latest.summary : <span className="text-muted">A summary appears after the first few segments. It is written by the reasoning agent, on a local model.</span>}
+          {latest ? latest.summary : <span className="text-muted" title="Written by the reasoning agent on a local model after the first few segments.">Appears after a few segments.</span>}
         </div>
       </section>
       <section aria-label="Topics">
-        <h2 className="mb-2 text-base font-medium">Topics</h2>
+        <h2 className="mb-2 flex items-center gap-2 text-base font-medium"><Icon.layers size={15} className="text-accent" /> Topics</h2>
         <div className="card flex min-h-[52px] flex-wrap gap-2 p-3">
           {latest?.topics?.length ? latest.topics.map((t) => <Chip key={t}>{t}</Chip>) : <span className="text-[13px] text-muted">None yet.</span>}
         </div>
       </section>
       <section aria-label="Action items">
-        <h2 className="mb-2 text-base font-medium">Action items</h2>
+        <h2 className="mb-2 flex items-center gap-2 text-base font-medium"><Icon.checkCircle size={15} className="text-accent2" /> Action items</h2>
         {latest?.action_items?.length ? (
           <ul className="space-y-2">
             {latest.action_items.map((item, i) => (
@@ -91,7 +91,7 @@ export function ListenerView() {
       </section>
       {latest?.coaching?.length ? (
         <section aria-label="Suggestions">
-          <h2 className="mb-2 text-base font-medium">Suggestions</h2>
+          <h2 className="mb-2 flex items-center gap-2 text-base font-medium"><Icon.bolt size={15} className="text-accent" /> Suggestions</h2>
           <ul className="card space-y-1.5 p-3 text-sm">{latest.coaching.map((c, i) => (<li key={i} className="flex gap-2"><span className="dot mt-2" data-tone="accent" style={{ width: 5, height: 5 }} />{c}</li>))}</ul>
         </section>
       ) : null}
@@ -100,7 +100,7 @@ export function ListenerView() {
 
   return (
     <WithRail rail={rail} header={(
-      <PageHeader title="Listener" subtitle="Passive mode for meetings and calls: it transcribes and summarises, and never speaks.">
+      <PageHeader title="Listener" icon={<Icon.ear size={20} />} subtitle="Transcribes and summarises · never speaks">
         {live && (
           <div className="flex items-center gap-3">
             {/* Persistent, unmissable state: people must be able to see that they are being transcribed. */}
@@ -115,21 +115,20 @@ export function ListenerView() {
 
       {!live ? (
         <div className="card-accent mx-auto max-w-[640px] p-6">
-          <h2 className="mb-5 text-2xl font-medium">Before you start listening</h2>
           <Stepper steps={STEPS} current={step} />
-          <h3 className="mb-3 text-lg font-medium">Step 1: Confirm consent</h3>
+          <h3 className="mb-3 flex items-center gap-2 text-lg font-medium"><Icon.shield size={18} className="text-accent" /> Consent</h3>
           <Toggle checked={consent} onChange={setConsent} label="Everyone in this conversation has agreed to be transcribed" />
-          <div className="mt-4">
-            <NoteBox title="What happens to the audio">
-              Audio is transcribed by a local model and is not recorded. Transcripts and summaries are stored with this session and removed by the project's retention policy.
-              Speakers get a session label only: the system does not identify anyone by voice.
-            </NoteBox>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <IconChip icon={<Icon.globeOff size={12} />} tone="ok" title="Audio is transcribed by a local model.">local model</IconChip>
+            <IconChip icon={<Icon.micOff size={12} />} title="Audio is not recorded; only the transcript is kept.">audio not stored</IconChip>
+            <IconChip icon={<Icon.clock size={12} />} title="Transcripts and summaries are removed by the project's retention policy.">retention policy</IconChip>
+            <IconChip icon={<Icon.user size={12} />} title="Speakers get a session label only: nobody is identified by voice.">no voice ID</IconChip>
           </div>
-          {otherSessionLive && <p className="mt-3 text-[13px] text-warn" role="status">A voice session is live. Starting the listener ends it.</p>}
+          {otherSessionLive && <p className="mt-3 inline-flex items-center gap-1.5 text-[13px] text-warn" role="status"><Icon.alert size={13} /> Ends the live voice session.</p>}
           {problem && <p className="mt-3 text-[13px] text-danger" role="alert">{problem}</p>}
           <div className="mt-5 grid grid-cols-2 gap-3">
             <button type="button" className="btn btn-light" onClick={() => setConsent(false)} disabled={!consent}>Clear</button>
-            <button type="button" className="btn btn-primary" onClick={start} disabled={!consent || busy}>{busy ? "Starting…" : "Start listening"}</button>
+            <button type="button" className="btn btn-primary inline-flex items-center justify-center gap-1.5" onClick={start} disabled={!consent || busy}><Icon.ear size={15} /> {busy ? "Starting…" : "Start listening"}</button>
           </div>
         </div>
       ) : (
@@ -152,11 +151,11 @@ export function ListenerView() {
             </ol>
             <form onSubmit={addTyped} className="mt-3 flex items-center gap-2">
               <label className="sr-only" htmlFor="listener-typed">Add a transcript segment by typing</label>
-              <input id="listener-typed" className="field" placeholder="No microphone? Type a segment to add it to the transcript" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
+              <input id="listener-typed" className="field" placeholder="Or type a segment" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
               <button type="submit" className="icon-btn" disabled={!typed.trim()} aria-label="Add segment"><Icon.send /></button>
             </form>
           </div>
-          <p className="mt-2 text-[13px] text-muted">Speaker labels are per session and are not identities. Diarization is not supported by the current speech model, so every segment carries the same label.</p>
+          <p className="mt-2 inline-flex items-center gap-1.5 text-[13px] text-muted" title="Diarization is not supported by the current speech model, so every segment carries the same label."><Icon.user size={13} /> One session-level speaker label</p>
         </section>
       )}
     </WithRail>

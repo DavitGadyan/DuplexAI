@@ -1,0 +1,38 @@
+# Product tour (about 2–3 min). Steps run in order by tour.py.
+#   narrate: spoken by the narrator voice, mixed into the video only (never into the mic)
+#   speak:   spoken by the "user" voice into the browser microphone (the app hears it)
+#   nav:     click a sidebar link (client-side navigation, the voice session stays live)
+#   start_session / end_session, scroll, pause, approve (click the dialog's primary button)
+user_voice: am_michael
+narrator_voice: bm_george
+start_page: /
+timeout_s: 150
+steps:
+  - narrate: {id: n_intro, text: "This is DuplexAI. Talk to your business data: it answers at once and researches in the background."}
+  - scroll: {to: 450}
+  - narrate: {id: n_workspace, text: "Your numbers, in one workspace."}
+  - scroll: {to: 0}
+  - start_session: {}
+  - speak: {id: hello, text: "Hello. What can you help me with today?", wait_for: response}
+  - pause: 0.8
+  - speak: {id: schedule, text: "Schedule a revenue review with the finance leads on Friday at ten.", wait_for: confirmation}
+  - narrate: {id: n_confirm, text: "Nothing happens without your approval."}
+  - approve: {}
+  - wait_task: {}
+  - pause: 1.0
+  - speak: {id: reports, text: "Open the reports page.", wait_for: response}
+  - pause: 1.0
+  - narrate: {id: n_reports, text: "It moves around the app for you."}
+  - nav: {name: Conversation}
+  - pause: 0.8
+  - speak: {id: compare, text: "Compare the last three quarterly reports and explain why revenue declined.", wait_for: ack}
+  - narrate: {id: n_task, text: "Research runs in the background, so you can keep talking."}
+  - wait_task: {}
+  - pause: 1.2
+  - nav: {name: Tasks}
+  - pause: 0.6
+  - narrate: {id: n_tasks, text: "Every answer is tracked, with its sources."}
+  - nav: {name: Evaluations}
+  - pause: 0.6
+  - narrate: {id: n_evals, text: "Quality and response time are measured on every conversation."}
+  - pause: 1.0

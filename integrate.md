@@ -58,13 +58,13 @@ Check the VRAM first: `nvidia-smi --query-gpu=name,memory.total --format=csv`.
 | | `gpu-24g` | `gpu-16g` |
 |---|---|---|
 | For | 24 GB VRAM (desktop RTX 4090) | 16 GB VRAM (laptop RTX 4090) |
-| Voice model | Qwen3-4B Q5_K_M (2.9 GB) | same |
-| Reasoning model | Qwen3-14B Q4_K_M (9.0 GB) | Qwen3-8B Q5_K_M (5.9 GB) |
+| Voice model | Qwen3-4B Q5_K_M (2.9 GB) | Qwen3.5-4B Q5_K_M (3.1 GB) |
+| Reasoning model | Qwen3-14B Q4_K_M (9.0 GB) | Qwen3.5-9B Q5_K_M (6.6 GB) |
 | Speech to text | faster-whisper large-v3-turbo, float16, on GPU (1.6 GB) | same |
 | Embeddings, reranker | BGE-M3, bge-reranker-v2-m3 on GPU (0.4 GB each) | same models on CPU |
 | Text to speech | Kokoro-82M ONNX on CPU | same |
 | Voice activity detection | Silero on CPU | same |
-| Weights to download | 14.7 GB | 11.6 GB |
+| Weights to download | 14.7 GB | 11.7 GB |
 
 The sizes are file sizes. VRAM use is higher: each model also needs context
 buffers. `gpu-24g` is expected to fit in 24 GB, but that is not measured.
@@ -252,6 +252,7 @@ without TLS.
 | What you see | Cause | What to do |
 |---|---|---|
 | `could not select device driver "nvidia"` | NVIDIA Container Toolkit missing or Docker not restarted | Do the toolkit step in section 4 again, then `sudo systemctl restart docker` |
+| GPU container stays `Created`; `failed to fulfil mount request: open /usr/bin/nvidia-...: no such file or directory` | Docker is the snap: the CDI spec in `/run/cdi` has host paths the snap daemon cannot see | Use the snap's `nvidia` runtime: `export DUPLEX_GPU_OVERRIDE=compose.gpu-runtime.yaml`, then `make up-gpu`. Check first: `docker run --rm --runtime nvidia -e NVIDIA_VISIBLE_DEVICES=all ubuntu nvidia-smi -L` |
 | `llm-reasoning` or `llm-voice` restarts; log says out of memory | Models do not fit in VRAM | In `infra/docker/profiles/$PROFILE.env` lower `REASONING_LLM_CTX` from 16384 to 8192. If it still fails, use `gpu-16g` |
 | `gpu-16g` also does not fit | Another process uses VRAM, or less than 16 GB | Check `nvidia-smi`. Set `EMBEDDINGS_GPU_LAYERS=0` (already 0 in `gpu-16g`) and lower `VOICE_LLM_CTX` to 4096 |
 | `stt` is unhealthy; log names `libcublas` or `libcudnn` | CTranslate2 cannot load the CUDA libraries | Stopgap: in the profile file set `STT_DEVICE=cpu` and `STT_COMPUTE_TYPE=int8`, then `make up-gpu`. Send me the log |

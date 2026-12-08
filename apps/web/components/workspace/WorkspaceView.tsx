@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { WithRail } from "../shell/Shell";
 import { Icon } from "../ui/icons";
-import { DataTable, KpiRow, PageHeader, SectionHead, Segmented, StatusText, type Kpi } from "../ui/primitives";
+import { DataTable, IconChip, KpiRow, PageHeader, SectionHead, Segmented, StatusText, type Kpi } from "../ui/primitives";
 import { AgentCards, Conversation, EventLog, ResultCards, SessionControls, TaskCards } from "../voice/panels";
 import { useUi } from "../voice/ui-store";
 import { RevenueChart, SEGMENTS, SEGMENT_COLOR, SEGMENT_LABEL, usd, type RevenueRow, type Segment } from "./RevenueChart";
@@ -59,7 +59,8 @@ export function WorkspaceView({ rows, initialReviews }: { rows: RevenueRow[]; in
     const card = (label: string, segment?: string): Kpi => {
       const now = total(last, segment), before = total(previous ?? last, segment);
       return {
-        value: usd(now), label, note: previous ? delta(now, before) : undefined, noteTone: now >= before ? "ok" : "danger",
+        value: usd(now), label,
+        icon: segment ? <span className="block h-2.5 w-2.5 rounded-[3px]" style={{ background: SEGMENT_COLOR[segment] }} /> : <Icon.gauge size={14} />, note: previous ? delta(now, before) : undefined, noteTone: now >= before ? "ok" : "danger",
         highlight: Boolean(segment && ui.state.highlights[`segment:${segment}`]),
         onClick: segment ? () => select(segment, last) : undefined, selected: Boolean(segment && focus === segment),
       };
@@ -75,12 +76,13 @@ export function WorkspaceView({ rows, initialReviews }: { rows: RevenueRow[]; in
     const firstRow = rows.find((r) => r.quarter === first && r.segment === segment);
     const lastRow = rows.find((r) => r.quarter === last && r.segment === segment);
     const change = firstRow && lastRow ? ((lastRow.revenue_usd_k - firstRow.revenue_usd_k) / firstRow.revenue_usd_k) * 100 : 0;
-    return { segment, revenue: lastRow?.revenue_usd_k ?? 0, change, renewal: lastRow?.renewal_rate ?? 0 };
-  }), [rows, first, last]);
+    const renewals = quarters.map((q) => ({ quarter: q, rate: rows.find((r) => r.quarter === q && r.segment === segment)?.renewal_rate ?? 0 }));
+    return { segment, revenue: lastRow?.revenue_usd_k ?? 0, change, renewal: lastRow?.renewal_rate ?? 0, renewals };
+  }), [rows, first, last, quarters]);
 
   return (
     <WithRail
-      header={<PageHeader title="Analyst workspace" subtitle={`Halden Systems, fiscal 2026. Revenue by customer segment, ${first ?? "–"} to ${last ?? "–"}; changes are against the previous quarter. Ask the assistant about it out loud.`} />}
+      header={<PageHeader title="Analyst workspace" icon={<Icon.dashboard size={20} />} subtitle={`Halden Systems · FY2026 · ${first ?? "–"}–${last ?? "–"}`} />}
       rail={<><SessionControls compact /><AgentCards /><Conversation /><EventLog /><TaskCards /></>}>
 
       {rows.length === 0 ? (
@@ -88,7 +90,7 @@ export function WorkspaceView({ rows, initialReviews }: { rows: RevenueRow[]; in
       ) : (
         <>
           <KpiRow items={kpis} />
-          {highlightNote && <p className="mt-2 text-[13px] text-accent2" role="status">Highlighted by the assistant: {highlightNote}</p>}
+          {highlightNote && <p className="mt-2 inline-flex items-center gap-1.5 text-[13px] text-accent2" role="status"><Icon.bolt size={13} /> {highlightNote}</p>}
 
           <SectionHead title="Revenue by segment">
             <Segmented label="Segment" value={focus} onChange={(value) => { setFocus(value); setSelected(null); }}
@@ -96,13 +98,16 @@ export function WorkspaceView({ rows, initialReviews }: { rows: RevenueRow[]; in
           </SectionHead>
           <div className="grid grid-cols-[minmax(0,1fr)] gap-3 min-[1500px]:grid-cols-2">
             <div className="card min-w-0 p-4">
-              <h3 className="text-[15px] font-medium">Quarterly revenue</h3>
-              <p className="mb-2 text-[13px] text-muted">US dollars. Select a bar to give the assistant that segment as context.</p>
+              <h3 className="mb-2 flex items-center gap-2 text-[15px] font-medium" title="US dollars. Select a bar to give the assistant that segment as context.">
+                Quarterly revenue <span className="text-xs font-normal text-muted">USD</span>
+              </h3>
               <RevenueChart rows={rows} focus={focus === "all" ? null : focus} onSelect={select} />
             </div>
             <div className="card min-w-0 p-4">
-              <h3 className="text-[15px] font-medium">Segments, {last}</h3>
-              <p className="mb-3 text-[13px] text-muted">Change since {first}. Select a segment to focus the chart and the table.</p>
+              <h3 className="mb-3 flex items-center justify-between gap-2 text-[15px] font-medium" title={`Change since ${first}. Select a segment to focus the chart and the table.`}>
+                Segments, {last}
+                <span className="text-xs font-normal text-muted">vs {first} · renewal {first}→{last}</span>
+              </h3>
               <ul className="space-y-2">
                 {segmentSummary.map((item) => {
                   const active = focus === item.segment;
@@ -117,7 +122,7 @@ export function WorkspaceView({ rows, initialReviews }: { rows: RevenueRow[]; in
                         <span className="flex flex-none items-center gap-3 text-sm tabular-nums">
                           <span>{usd(item.revenue)}</span>
                           <StatusText tone={item.change >= 0 ? "ok" : "danger"}>{item.change >= 0 ? "+" : ""}{item.change.toFixed(1)}%</StatusText>
-                          <span className="hidden text-muted min-[1700px]:inline max-[1499px]:sm:inline">renewal {Math.round(item.renewal * 100)}%</span>
+                          <RenewalTrend points={item.renewals} color={SEGMENT_COLOR[item.segment]} label={SEGMENT_LABEL[item.segment]} />
                         </span>
                       </button>
                     </li>
@@ -145,15 +150,14 @@ export function WorkspaceView({ rows, initialReviews }: { rows: RevenueRow[]; in
         </>
       )}
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <button type="button" className="btn btn-primary btn-wide" disabled={!connected} title={connected ? undefined : "Start a voice session first"}
+      <div className="mt-5 flex flex-wrap items-center gap-2">
+        <button type="button" className="btn btn-primary btn-sm inline-flex items-center gap-1.5" disabled={!connected}
+          title={connected ? "Compare the last three quarterly reports and explain why revenue declined." : "Start a voice session first"}
           onClick={() => client.sendText("Compare the last three quarterly reports and explain why revenue declined.")}>
-          Ask why revenue declined
+          <Icon.brain size={15} /> Why the decline?
         </button>
-        <div className="flex flex-wrap gap-3">
-          <Link href="/reports" className="btn btn-light btn-wide">View all reports</Link>
-          <Link href="/console/agents" className="btn btn-light btn-wide">Configure agents</Link>
-        </div>
+        <Link href="/reports" className="btn btn-light btn-sm inline-flex items-center gap-1.5" title="View all reports"><Icon.reports size={15} /> Reports</Link>
+        <Link href="/console/agents" className="btn btn-light btn-sm inline-flex items-center gap-1.5" title="Configure agents"><Icon.agent size={15} /> Agents</Link>
       </div>
 
       {ui.state.cards.length > 0 && (
@@ -167,9 +171,9 @@ export function WorkspaceView({ rows, initialReviews }: { rows: RevenueRow[]; in
       <div className="grid grid-cols-[minmax(0,1fr)] gap-3 min-[1500px]:grid-cols-2">
         <ReviewForm connected={connected} />
         <div className="card min-w-0 p-4">
-          <h3 className="text-[15px] font-medium">Scheduled reviews</h3>
+          <h3 className="flex items-center gap-2 text-[15px] font-medium"><Icon.calendar size={15} className="text-accent2" /> Scheduled reviews</h3>
           {reviews.length === 0 ? (
-            <p className="mt-2 text-sm text-muted">None yet. A review is only created after you approve it in the confirmation dialog.</p>
+            <p className="mt-2 text-sm text-muted" title="A review is only created after you approve it in the confirmation dialog.">None yet.</p>
           ) : (
             <ul className="mt-2 divide-y divide-stroke">
               {reviews.slice(0, 5).map((review) => (
@@ -220,19 +224,45 @@ function ReviewForm({ connected }: { connected: boolean }) {
   const agentFilled = Object.values(form.filledBy).includes("agent");
   return (
     <form className="card min-w-0 p-4" onSubmit={(e) => { e.preventDefault(); if (ready) ask(); }}>
-      <h3 className="text-[15px] font-medium">Review details</h3>
-      <p className="mb-3 text-[13px] text-muted">Fill this in, or say “schedule a revenue review with the finance leads on Friday at ten”.</p>
+      <h3 className="mb-3 flex items-center justify-between gap-2 text-[15px] font-medium">
+        Review details
+        <IconChip icon={<Icon.mic size={12} />} title="Or say: schedule a revenue review with the finance leads on Friday at ten">or just say it</IconChip>
+      </h3>
       <div className="grid gap-3 sm:grid-cols-2 min-[1500px]:max-[1799px]:grid-cols-1">
         {field("title", "Title", "Enterprise revenue review")}
         {field("when", "When", "Friday 10:00")}
         {field("attendees", "Attendees", "finance-leads, customer-success")}
         {field("notes", "Notes (optional)", "Bring the renewal pipeline")}
       </div>
-      {agentFilled && <p className="mt-2 text-[13px] text-accent2" role="status">Fields outlined in teal were filled in by the assistant.</p>}
+      {agentFilled && <p className="mt-2 inline-flex items-center gap-1.5 text-[13px] text-accent2" role="status"><Icon.bolt size={13} /> Filled in by the assistant</p>}
       <div className="mt-4 flex items-center justify-between gap-3">
-        <span className="text-[13px] text-muted">{connected ? "The assistant asks for your approval before anything is created." : "Start a voice session to use the assistant."}</span>
-        <button type="submit" className="btn btn-primary is-teal btn-sm" disabled={!ready}>Ask the assistant to schedule</button>
+        <span className="inline-flex items-center gap-1.5 text-[13px] text-muted">
+          {connected ? <><Icon.lock size={13} /> Needs your approval</> : <><Icon.micOff size={13} /> Start a session first</>}
+        </span>
+        <button type="submit" className="btn btn-primary is-teal btn-sm inline-flex items-center gap-1.5" disabled={!ready}
+          title="Ask the assistant to schedule this review"><Icon.calendar size={14} /> Schedule</button>
       </div>
     </form>
+  );
+}
+
+/** Renewal rate per quarter for one segment: a 3-point line, the last point marked. */
+function RenewalTrend({ points, color, label }: { points: { quarter: string; rate: number }[]; color: string; label: string }) {
+  if (points.length < 2) return null;
+  const W = 64, H = 22, pad = 3;
+  const rates = points.map((p) => p.rate);
+  const lo = Math.min(...rates) - 0.02, hi = Math.max(...rates) + 0.02;
+  const x = (i: number) => pad + (i * (W - pad * 2)) / (points.length - 1);
+  const y = (r: number) => pad + (1 - (r - lo) / (hi - lo || 1)) * (H - pad * 2);
+  const text = points.map((p) => `${p.quarter} ${Math.round(p.rate * 100)}%`).join(" · ");
+  const lastP = points[points.length - 1];
+  return (
+    <span className="inline-flex items-center gap-1.5" title={`${label} renewal rate: ${text}`}>
+      <svg width={W} height={H} role="img" aria-label={`${label} renewal rate: ${text}`} className="flex-none">
+        <polyline points={points.map((p, i) => `${x(i)},${y(p.rate)}`).join(" ")} fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx={x(points.length - 1)} cy={y(lastP.rate)} r={3} fill={color} stroke="var(--color-surface)" strokeWidth={1.5} />
+      </svg>
+      <span className="w-9 text-right text-xs text-muted">{Math.round(lastP.rate * 100)}%</span>
+    </span>
   );
 }

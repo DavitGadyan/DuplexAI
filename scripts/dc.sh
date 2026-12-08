@@ -7,5 +7,5 @@ cd "$(dirname "$0")/.."
 profile="${1:?usage: scripts/dc.sh <profile> <compose args...>}"; shift
 files=(-f infra/docker/compose.yaml)
 [[ "${DUPLEX_DEV:-0}" == "1" ]] && files+=(-f infra/docker/compose.dev.yaml)
-[[ "$profile" == gpu-* ]] && files+=(-f infra/docker/compose.gpu.yaml)
+[[ "$profile" == gpu-* ]] && files+=(-f "infra/docker/${DUPLEX_GPU_OVERRIDE:-compose.gpu.yaml}")
 exec docker compose "${files[@]}" --env-file .env --env-file "infra/docker/profiles/${profile}.env" "$@"

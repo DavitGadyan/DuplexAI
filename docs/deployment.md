@@ -49,7 +49,7 @@ make evaluate && make e2e
 
 What to expect to have to adjust, because none of this has run on a GPU yet:
 
-- **VRAM.** `gpu-24g` loads Qwen3-4B, Qwen3-14B, Whisper large-v3-turbo, BGE-M3 and the reranker on one card. Their files add up to about 14.5 GB; context buffers come on top. If it does not fit, use `gpu-16g` (Qwen3-8B for reasoning, retrieval models on CPU) or lower `REASONING_LLM_CTX` in the profile file.
+- **VRAM.** `gpu-24g` loads Qwen3-4B, Qwen3-14B, Whisper large-v3-turbo, BGE-M3 and the reranker on one card. Their files add up to about 14.5 GB; context buffers come on top. If it does not fit, use `gpu-16g` (Qwen3.5-4B voice and Qwen3.5-9B reasoning with flash attention and an 8-bit KV cache, retrieval models on CPU) or lower `REASONING_LLM_CTX` in the profile file.
 - **CUDA libraries for speech to text.** The `stt` image installs `nvidia-cublas-cu12` and `nvidia-cudnn-cu12` wheels and puts them on `LD_LIBRARY_PATH`. If CTranslate2 cannot load them, the `stt` health endpoint says so; set `STT_DEVICE=cpu` in the profile file as a stopgap.
 - **Text to speech runs on CPU** in every profile (ONNX Runtime CPU provider). On a desktop CPU that should be several times faster than on the build laptop; it is not measured.
 - **Tuning.** `profile_tuning` in `infra/config/platform.yaml` has overrides for `cpu-dev` only. The defaults (90 s task deadline, larger reasoning prompt) are what the GPU profiles use.
