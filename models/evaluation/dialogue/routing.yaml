@@ -1,0 +1,39 @@
+# Human-labelled routing cases for the foreground dialogue model (spec §22.7:
+# "correct delegation rate"). `expect` lists every route a careful human would
+# accept for that utterance. `active_task: true` means a research task is
+# already running when the user speaks.
+#
+# This is a small smoke set written for the example application. It measures
+# whether a model is usable as the Voice Agent's router; it is not a benchmark.
+
+cases:
+  - say: "Hello there."
+    expect: [answer]
+  - say: "Thanks, that's all for now."
+    expect: [answer]
+  - say: "What can you help me with?"
+    expect: [answer, clarify]
+  - say: "Compare the last three quarterly reports and explain why revenue declined."
+    expect: [delegate]
+  - say: "Why did enterprise renewals drop in the third quarter?"
+    expect: [delegate]
+  - say: "Find what the customer success review says about response times."
+    expect: [delegate]
+  - say: "Schedule a revenue review with the finance leads on Friday at ten."
+    expect: [delegate]
+  - say: "Summarize the pricing memo for me."
+    expect: [delegate]
+  - say: "Open the reports page."
+    expect: [navigate]
+  - say: "Take me back to the dashboard."
+    expect: [navigate]
+  - say: "Focus on enterprise revenue only."
+    active_task: true
+    expect: [update_task]
+  - say: "Actually, never mind, cancel that."
+    active_task: true
+    expect: [cancel_task]
+  - say: "Do the thing."
+    expect: [clarify]
+  - say: "What is two plus two?"
+    expect: [answer]

@@ -1,0 +1,360 @@
+@import "tailwindcss";
+
+/* Workspace packages render markup too: make Tailwind scan them. */
+@source "../components";
+@source "../../../packages/react-sdk/src";
+
+/*
+ * Tokens for DuplexAI, re-skinned from the template "Siegepal - AI Cybersecurity
+ * Agents SaaS Platform" (see DESIGN.md, LAYOUT.md). Ground, surface, ink and
+ * muted are the template's; accent and accent2 are DuplexAI's.
+ *
+ *   accent   amber  the foreground Voice Agent and anything live
+ *   accent2  teal   the background Reasoning Agent and its tasks
+ *
+ * Components use these variables, never a hex value.
+ *
+ * Two themes. The values in @theme are the dark theme (the template's own).
+ * The light theme overrides them under :root[data-theme="light"] below. The
+ * theme is set on <html> before first paint by the script in app/layout.tsx.
+ */
+@theme {
+  --color-ground: #0B0A0C;
+  --color-surface: #141316;
+  --color-surface-2: #1B1A1E;
+  --color-ink: #FFFFFF;
+  --color-muted: #8A8A8F;
+  --color-accent: #FF7A1A;
+  --color-accent2: #38D6C4;
+  --color-ok: #3DDC84;
+  --color-warn: #F5B83D;
+  --color-danger: #FF5C5C;
+  --color-info: #5CC8FF;
+  /* Categorical chart series, fixed order. Chart-specific steps of the brand hues:
+     validated for the dark surface with the dataviz palette validator (lightness
+     band, chroma, colour-vision separation, contrast). Never used for status. */
+  --color-series-1: #E0640A;
+  --color-series-2: #1AA595;
+  --color-series-3: #7B80E8;
+  /* Overlay base: hover fills, hairlines and wells are this colour at low opacity. */
+  --color-tint: #FFFFFF;
+  --color-stroke: color-mix(in srgb, var(--color-tint) 8%, transparent);
+  --color-stroke-strong: color-mix(in srgb, var(--color-tint) 16%, transparent);
+  /* Brand hues at full strength, for glows and gradients. Same in both themes;
+     accent and accent2 are the steps that are legible as text on each ground. */
+  --color-glow: #FF7A1A;
+  --color-glow2: #38D6C4;
+  --color-well: rgb(0 0 0 / 0.3);
+  --color-scrim: rgb(0 0 0 / 0.7);
+
+  --font-display: var(--font-display-loaded), "Urbanist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: var(--font-body-loaded), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-mono-loaded), "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-icon: 10px;
+}
+
+:root {
+  color-scheme: dark;
+  --grid-line: color-mix(in srgb, var(--color-tint) 2.8%, transparent);
+  --btn-light-bg: var(--color-ink);
+  --btn-light-ink: var(--color-ground);
+  --btn-light-border: var(--color-ink);
+  --card-shadow: none;
+  --sidebar-w: 220px;
+  --topbar-h: 64px;
+  --rail-w: 420px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+}
+
+/*
+ * Light theme. Warm paper ground, white cards, near-black ink. Accent, teal and
+ * the status colours are darker steps of the same hues: each is at least 4.5:1
+ * as text on the ground and on a card. Chart series colours are unchanged; they
+ * pass the palette validator on both surfaces, so a segment keeps its colour.
+ */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-ground: #F6F5F2;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #EFEDE8;
+  --color-ink: #151417;
+  --color-muted: #66656B;
+  --color-accent: #B8480A;
+  --color-accent2: #0C7C72;
+  --color-ok: #177A3F;
+  --color-warn: #96600A;
+  --color-danger: #C23030;
+  --color-info: #0B6BA8;
+  --color-tint: #151417;
+  --color-stroke: color-mix(in srgb, var(--color-tint) 11%, transparent);
+  --color-stroke-strong: color-mix(in srgb, var(--color-tint) 22%, transparent);
+  --color-well: color-mix(in srgb, var(--color-tint) 5%, transparent);
+  --color-scrim: rgb(21 20 23 / 0.45);
+  --grid-line: color-mix(in srgb, var(--color-tint) 4.5%, transparent);
+  --btn-light-bg: var(--color-surface);
+  --btn-light-ink: var(--color-ink);
+  --btn-light-border: var(--color-stroke-strong);
+  /* A border alone is weak on a pale ground: a soft shadow lifts the cards. */
+  --card-shadow: 0 1px 2px rgb(21 20 23 / 0.05), 0 6px 20px -12px rgb(21 20 23 / 0.14);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, .display {
+    font-family: var(--font-display);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  /* Ink focus ring: always visible on the ground in either theme, whatever the accent is. */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection { background: var(--color-accent); color: var(--color-ground); }
+
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--color-tint) 10%, transparent); border-radius: 999px; border: 3px solid transparent; background-clip: content-box; }
+  ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--color-tint) 20%, transparent); background-clip: content-box; border: 3px solid transparent; }
+}
+
+@layer components {
+  /* ---- shell ----------------------------------------------------------- */
+
+  /* Faint grid behind the main area, as in the template. */
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 84px 84px;
+    background-position: -1px -1px;
+  }
+
+  /* Sidebar: accent glow rising from the lower-left, fading up and right. */
+  .sidebar {
+    background:
+      radial-gradient(120% 60% at 0% 78%, color-mix(in srgb, var(--color-glow) 20%, transparent) 0%, transparent 62%),
+      var(--color-ground);
+    border-right: 1px solid var(--color-stroke);
+  }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 12px;
+    height: 40px; padding: 0 12px; margin-right: 30px;
+    border-radius: 10px;
+    color: var(--color-muted); font-size: 15px; white-space: nowrap;
+    transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+  }
+  .nav-item:hover { color: var(--color-ink); }
+  /* Active row: pill that starts solid at the icon and fades into the accent. */
+  .nav-item[aria-current="page"] {
+    color: var(--color-ink);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--color-tint) 6%, transparent) 0%, color-mix(in srgb, var(--color-glow) 38%, transparent) 100%);
+  }
+
+  /* ---- surfaces -------------------------------------------------------- */
+
+  .card {
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    border: 1px solid var(--color-stroke);
+    border-radius: var(--radius-card);
+    box-shadow: var(--card-shadow);
+  }
+
+  .card-accent {
+    background:
+      linear-gradient(160deg, color-mix(in srgb, var(--color-glow) 30%, transparent) 0%, color-mix(in srgb, var(--color-glow) 8%, var(--color-surface)) 55%, var(--color-surface) 100%);
+    border: 1px solid color-mix(in srgb, var(--color-glow) 55%, transparent);
+    border-radius: var(--radius-card);
+    backdrop-filter: blur(14px);
+  }
+
+  /* ---- controls -------------------------------------------------------- */
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 48px; padding: 0 24px;
+    border-radius: var(--radius-control);
+    font-size: 14px; font-weight: 500; white-space: nowrap;
+    transition: transform var(--dur-fast) var(--ease-out), filter var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; }
+
+  /* Primary: dark pill with an accent glow in its lower-right corner. It is the
+     same dark pill in both themes, so its label is always white. */
+  .btn-primary {
+    color: #FFFFFF;
+    background:
+      radial-gradient(70% 130% at 100% 100%, color-mix(in srgb, var(--color-glow) 85%, transparent) 0%, transparent 62%),
+      #050506;
+    border: 1px solid var(--color-stroke-strong);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-tint) 2%, transparent);
+  }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.18); border-color: color-mix(in srgb, var(--color-glow) 60%, transparent); }
+
+  /* Same shape, teal glow: actions that belong to the background agent. */
+  .btn-primary.is-teal {
+    background:
+      radial-gradient(70% 130% at 100% 100%, color-mix(in srgb, var(--color-glow2) 75%, transparent) 0%, transparent 62%),
+      #050506;
+  }
+  .btn-primary.is-teal:hover:not(:disabled) { border-color: color-mix(in srgb, var(--color-glow2) 60%, transparent); }
+
+  /* The pill that contrasts with the primary: white on the dark ground, a white
+     outlined pill on the light one (an ink fill there would equal the primary). */
+  .btn-light { color: var(--btn-light-ink); background: var(--btn-light-bg); border: 1px solid var(--btn-light-border); }
+  .btn-light:hover:not(:disabled) { filter: brightness(0.93); }
+
+  .btn-ghost { color: var(--color-ink); background: color-mix(in srgb, var(--color-tint) 4%, transparent); border: 1px solid var(--color-stroke-strong); }
+  .btn-ghost:hover:not(:disabled) { background: color-mix(in srgb, var(--color-tint) 9%, transparent); }
+
+  .btn-sm { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 10px; }
+  .btn-wide { min-width: 200px; }
+
+  /* Square icon button with a visible stroke (top bar, row actions, send). */
+  .icon-btn {
+    display: inline-grid; place-items: center;
+    width: 48px; height: 48px; flex: none;
+    border-radius: var(--radius-icon);
+    background: color-mix(in srgb, var(--color-tint) 5%, transparent);
+    border: 1px solid var(--color-stroke-strong);
+    color: var(--color-ink);
+    transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .icon-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--color-tint) 11%, transparent); border-color: color-mix(in srgb, var(--color-tint) 30%, transparent); }
+  .icon-btn:active:not(:disabled) { transform: scale(0.94); }
+  .icon-btn:disabled { opacity: 0.4; }
+  .icon-btn.is-sm { width: 32px; height: 32px; border-radius: 8px; }
+  .icon-btn.is-top { width: 44px; height: 44px; }
+  .icon-btn[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--color-accent) 24%, transparent);
+    border-color: color-mix(in srgb, var(--color-accent) 70%, transparent);
+    color: var(--color-accent);
+  }
+
+  .field {
+    width: 100%; height: 48px; padding: 0 14px;
+    background: color-mix(in srgb, var(--color-tint) 4%, transparent);
+    border: 1px solid var(--color-stroke);
+    border-radius: var(--radius-control);
+    color: var(--color-ink); font-size: 14px;
+    transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+  }
+  .field::placeholder { color: var(--color-muted); }
+  .field:hover { border-color: var(--color-stroke-strong); }
+  .field:focus-visible { outline: none; border-color: color-mix(in srgb, var(--color-tint) 50%, transparent); background: color-mix(in srgb, var(--color-tint) 6%, transparent); }
+  .field[data-filled="agent"] { border-color: color-mix(in srgb, var(--color-accent2) 70%, transparent); }
+  .field-label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--color-ink); }
+
+  /* Outlined pill: categories, severities, statuses. */
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 24px; padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--color-stroke-strong);
+    background: color-mix(in srgb, var(--color-tint) 4%, transparent);
+    font-size: 12px; line-height: 1; white-space: nowrap; color: var(--color-ink);
+  }
+  .chip[data-tone="accent"] { color: var(--color-accent); border-color: color-mix(in srgb, var(--color-accent) 55%, transparent); }
+  .chip[data-tone="teal"] { color: var(--color-accent2); border-color: color-mix(in srgb, var(--color-accent2) 55%, transparent); }
+  .chip[data-tone="ok"] { color: var(--color-ok); border-color: color-mix(in srgb, var(--color-ok) 50%, transparent); }
+  .chip[data-tone="warn"] { color: var(--color-warn); border-color: color-mix(in srgb, var(--color-warn) 50%, transparent); }
+  .chip[data-tone="danger"] { color: var(--color-danger); border-color: color-mix(in srgb, var(--color-danger) 50%, transparent); }
+  .chip[data-tone="muted"] { color: var(--color-muted); }
+
+  .segmented { display: inline-flex; max-width: 100%; overflow-x: auto; padding: 3px; gap: 2px; border-radius: 12px; background: color-mix(in srgb, var(--color-tint) 5%, transparent); border: 1px solid var(--color-stroke); }
+  .segmented.is-stretch { display: flex; width: 100%; }
+  .segmented.is-stretch button { flex: 1; }
+  .segmented button {
+    height: 32px; padding: 0 16px; border-radius: 9px; flex: none; white-space: nowrap;
+    font-size: 13px; color: var(--color-muted);
+    transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+  }
+  .segmented button:hover:not(:disabled) { color: var(--color-ink); }
+  .segmented button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-ground); font-weight: 500; }
+  .segmented button:disabled { opacity: 0.45; }
+
+  .dot { width: 8px; height: 8px; border-radius: 999px; flex: none; background: var(--color-muted); }
+  .dot[data-tone="ok"] { background: var(--color-ok); }
+  .dot[data-tone="accent"] { background: var(--color-accent); }
+  .dot[data-tone="teal"] { background: var(--color-accent2); }
+  .dot[data-tone="warn"] { background: var(--color-warn); }
+  .dot[data-tone="danger"] { background: var(--color-danger); }
+  .dot[data-tone="info"] { background: var(--color-info); }
+  .dot[data-live="true"] { animation: pulse 1.6s var(--ease-out) infinite; }
+
+  .meter { height: 4px; border-radius: 999px; background: color-mix(in srgb, var(--color-tint) 8%, transparent); overflow: hidden; }
+  .meter > i { display: block; height: 100%; border-radius: inherit; background: var(--color-accent); transition: width var(--dur-base) var(--ease-out); }
+  .meter[data-tone="teal"] > i { background: var(--color-accent2); }
+
+  .toggle { position: relative; width: 38px; height: 22px; border-radius: 999px; background: color-mix(in srgb, var(--color-tint) 14%, transparent); transition: background var(--dur-fast) var(--ease-out); flex: none; }
+  .toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25); transition: transform var(--dur-fast) var(--ease-out); }
+  .toggle[aria-checked="true"] { background: var(--color-accent); }
+  .toggle[aria-checked="true"]::after { transform: translateX(16px); }
+
+  /* Agent target highlight (ui.highlight). A ring, so layout never shifts. */
+  [data-highlight="true"] {
+    box-shadow: 0 0 0 2px var(--color-accent2), 0 0 0 7px color-mix(in srgb, var(--color-accent2) 22%, transparent);
+    transition: box-shadow var(--dur-base) var(--ease-out);
+  }
+
+  /* One hairline under the header, none between rows, as in the template's tables. */
+  .table-head { font-size: 12px; color: var(--color-muted); font-weight: 400; text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--color-stroke); }
+  .table-cell { font-size: 14px; padding: 8px 16px; }
+  tbody tr:first-child .table-cell { padding-top: 12px; }
+  tbody tr:last-child .table-cell { padding-bottom: 12px; }
+
+  .mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: -0.01em; }
+
+  .enter { animation: enter var(--dur-base) var(--ease-out) both; }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 0%, transparent); opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Unlayered on purpose: outranks utilities. Keep opacity changes, drop movement. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

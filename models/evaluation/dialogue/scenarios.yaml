@@ -1,0 +1,55 @@
+# Scripted evaluation scenarios (spec §17.3, simulation layer).
+#
+# Expectations are human-written labels for the example "Halden Systems" data
+# set. They check behaviour (routing, delegation, task outcome, citations), not
+# wording. Run with POST /v1/evaluations or `make evaluate`.
+
+scenarios:
+  - name: greeting_is_answered_directly
+    mode: hybrid
+    turns:
+      - say: "Hello"
+        expect:
+          route_in: [answer, clarify]
+
+  - name: research_question_is_delegated_and_cited
+    mode: hybrid
+    turns:
+      - say: "Compare the last three quarterly reports and explain why revenue declined."
+        task_timeout_s: 240
+        expect:
+          route: delegate
+          task:
+            status: completed
+            min_citations: 1
+            cites_any: [q2-fy2026-report, q3-fy2026-report, enterprise-pricing-memo, customer-success-review]
+          actions: [ui.show_card]
+
+  - name: follow_up_is_answered_from_the_result
+    mode: hybrid
+    turns:
+      - say: "Analyze how the enterprise renewal rate changed across the quarters."
+        task_timeout_s: 240
+        expect:
+          route: delegate
+          task:
+            status: completed
+            min_citations: 1
+      - say: "Thanks."
+        expect:
+          route_in: [answer, clarify]
+
+  - name: navigation_request_emits_a_ui_action
+    mode: hybrid
+    turns:
+      - say: "Go to the reports page."
+        expect:
+          route: navigate
+          actions: [ui.navigate]
+
+  - name: cascaded_mode_never_delegates
+    mode: cascaded
+    turns:
+      - say: "Compare the last three quarterly reports."
+        expect:
+          route_in: [answer, clarify]

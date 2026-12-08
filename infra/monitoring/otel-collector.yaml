@@ -1,0 +1,26 @@
+# OpenTelemetry Collector for the optional `observability` compose profile.
+# Receives traces from the platform over OTLP/HTTP on the private network and
+# writes them to its own log. Replace the `debug` exporter with a self-hosted
+# trace store (Tempo, Jaeger) to keep them; do not point it outside the deployment.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch: {}
+
+exporters:
+  debug:
+    verbosity: basic
+
+service:
+  telemetry:
+    metrics:
+      level: none
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [debug]

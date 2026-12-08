@@ -1,0 +1,106 @@
+{
+  "bge-m3-q4km": {
+    "files": {
+      "bge-m3-Q4_K_M.gguf": {
+        "sha256": "6d39681b26c61279ac1f82db35a04a05009e94c415b51c858ff571489a82fc06",
+        "sha256_source": "registry",
+        "size": 437778496
+      }
+    },
+    "licenses_accepted": true,
+    "model_revision": "2d48f1737679ad900d5c26c5aad5410e9c70fdca",
+    "verified_at": "2026-12-08T01:17:36+00:00"
+  },
+  "bge-reranker-v2-m3-q4km": {
+    "files": {
+      "bge-reranker-v2-m3-Q4_K_M.gguf": {
+        "sha256": "e186a244ed455b4ab66ec64339ce7427a6ae13f5c0b5e544de96e50f0f8b3673",
+        "sha256_source": "registry",
+        "size": 438376864
+      }
+    },
+    "licenses_accepted": true,
+    "model_revision": "3093af03b1a635e67b084b1d8c03c5f5e020fd05",
+    "verified_at": "2026-12-08T01:18:16+00:00"
+  },
+  "faster-whisper-base": {
+    "files": {
+      "config.json": {
+        "sha256": "56a6d8110d311f19c8f0471e562832c7527f146b567275bfca59fcf7c184da9a",
+        "sha256_source": "computed_on_first_download",
+        "size": 2309
+      },
+      "model.bin": {
+        "sha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+        "sha256_source": "registry",
+        "size": 145217532
+      },
+      "tokenizer.json": {
+        "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+        "sha256_source": "computed_on_first_download",
+        "size": 2203239
+      },
+      "vocabulary.txt": {
+        "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913",
+        "sha256_source": "computed_on_first_download",
+        "size": 459861
+      }
+    },
+    "licenses_accepted": true,
+    "model_revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+    "verified_at": "2026-12-08T01:18:31+00:00"
+  },
+  "kokoro-82m-fp32": {
+    "files": {
+      "kokoro-v1.0.onnx": {
+        "sha256": "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5",
+        "sha256_source": "computed_on_first_download",
+        "size": 325532387
+      },
+      "voices-v1.0.bin": {
+        "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+        "sha256_source": "computed_on_first_download",
+        "size": 28214398
+      }
+    },
+    "licenses_accepted": true,
+    "model_revision": "model-files-v1.0",
+    "verified_at": "2026-12-08T01:19:28+00:00"
+  },
+  "qwen3-1.7b-q8": {
+    "files": {
+      "Qwen3-1.7B-Q8_0.gguf": {
+        "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+        "sha256_source": "registry",
+        "size": 1834426016
+      }
+    },
+    "licenses_accepted": true,
+    "model_revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "verified_at": "2026-12-08T01:22:17+00:00"
+  },
+  "qwen3-4b-q4km": {
+    "files": {
+      "Qwen3-4B-Q4_K_M.gguf": {
+        "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+        "sha256_source": "registry",
+        "size": 2497280256
+      }
+    },
+    "licenses_accepted": true,
+    "model_revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+    "verified_at": "2026-12-08T01:26:16+00:00"
+  },
+  "silero-vad": {
+    "files": {
+      "onnx/model.onnx": {
+        "sha256": "a4a068cd6cf1ea8355b84327595838ca748ec29a25bc91fc82e6c299ccdc5808",
+        "sha256_source": "registry",
+        "size": 2243022
+      }
+    },
+    "licenses_accepted": true,
+    "model_revision": "e71cae966052b992a7eca6b17738916ce0eca4ec",
+    "verified_at": "2026-12-08T01:26:17+00:00"
+  }
+}

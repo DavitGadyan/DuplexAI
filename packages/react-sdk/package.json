@@ -1,0 +1,31 @@
+{
+  "name": "@duplexai/react",
+  "version": "0.1.0",
+  "description": "React hooks for DuplexAI voice sessions, agent actions and background tasks.",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "sideEffects": false,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@duplexai/voice-sdk": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.1.0",
+    "@types/react": "^19",
+    "jsdom": "^26.0.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "typescript": "^5.7",
+    "vitest": "^3.0.0"
+  }
+}

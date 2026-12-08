@@ -1,0 +1,130 @@
+[project]
+name = "duplexai-platform"
+version = "0.1.0"
+description = "DuplexAI: self-hosted real-time voice and agent orchestration platform"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "pydantic>=2.9",
+  "pydantic-settings>=2.6",
+  "pyyaml>=6.0",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "websockets>=13",
+  "httpx>=0.27",
+  "structlog>=24.4",
+  "sqlalchemy[asyncio]>=2.0.36",
+  "asyncpg>=0.30",
+  "alembic>=1.14",
+  "pgvector>=0.3.6",
+  "redis>=5.2",
+  "nats-py>=2.9",
+  "pyjwt>=2.10",
+  "jsonschema>=4.23",
+  "numpy>=2.0",
+  "prometheus-client>=0.21",
+  "opentelemetry-api>=1.28",
+  "opentelemetry-sdk>=1.28",
+  "opentelemetry-exporter-otlp-proto-http>=1.28",
+]
+
+[project.optional-dependencies]
+# Extras map to container images. onnxruntime has no macOS x86_64 wheels, so
+# `vad`, `stt` and `tts` are only ever installed inside linux containers.
+vad = ["onnxruntime>=1.20", "webrtcvad-wheels>=2.0.14"]
+stt = ["faster-whisper>=1.1"]
+# CUDA runtime libraries for CTranslate2 on an NVIDIA host (see compose.gpu.yaml).
+stt-gpu = ["nvidia-cublas-cu12; sys_platform == 'linux'", "nvidia-cudnn-cu12>=9,<10; sys_platform == 'linux'"]
+tts = ["kokoro-onnx>=0.4.9", "onnxruntime>=1.20"]
+reasoning = ["langgraph>=0.2.60", "mcp>=2.3,<3"]
+dev = [
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+dev-mode-dirs = [
+  "packages/core",
+  "packages/event-contracts",
+  "packages/agent-contracts",
+  "packages/model-adapters",
+  "packages/python-sdk",
+  "services/api",
+  "services/session-manager",
+  "services/realtime-gateway",
+  "services/voice-agent",
+  "services/reasoning-agent",
+  "services/model-gateway",
+  "services/tool-gateway",
+  "services/event-worker",
+  "services/stt-server",
+  "services/tts-server",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = [
+  "packages/core/duplex_core",
+  "packages/event-contracts/duplex_contracts",
+  "packages/agent-contracts/duplex_agent_contracts",
+  "packages/model-adapters/duplex_adapters",
+  "packages/python-sdk/duplexai",
+  "services/api/duplex_api",
+  "services/session-manager/duplex_sessions",
+  "services/realtime-gateway/duplex_gateway",
+  "services/voice-agent/duplex_voice",
+  "services/reasoning-agent/duplex_reasoning",
+  "services/model-gateway/duplex_models",
+  "services/tool-gateway/duplex_tools",
+  "services/event-worker/duplex_worker",
+  "services/stt-server/duplex_stt_server",
+  "services/tts-server/duplex_tts_server",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = [
+  "packages/core",
+  "packages/event-contracts",
+  "packages/agent-contracts",
+  "packages/model-adapters",
+  "packages/python-sdk",
+  "services/api",
+  "services/session-manager",
+  "services/realtime-gateway",
+  "services/voice-agent",
+  "services/reasoning-agent",
+  "services/model-gateway",
+  "services/tool-gateway",
+  "services/event-worker",
+  "services/stt-server",
+  "services/tts-server",
+  ".",
+]
+markers = [
+  "integration: needs the mock compose stack (postgres, redis, nats)",
+  "realmodels: needs downloaded weights and model containers",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+# ASYNC109: wait helpers take a `timeout` argument on purpose (test and SDK ergonomics).
+# ASYNC240: small one-off file writes in CLI scripts. B024/UP047: style preferences not adopted here.
+ignore = ["E501", "B008", "ASYNC109", "ASYNC240", "B024", "UP047"]
+
+[tool.uv]
+# Intel macOS is a build machine only. Several projects stopped publishing
+# macOS x86_64 wheels; these markers pin the last release that still has one
+# there and leave Linux (where everything actually runs) on current versions.
+constraint-dependencies = [
+  "cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]

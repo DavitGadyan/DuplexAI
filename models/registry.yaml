@@ -1,0 +1,377 @@
+# DuplexAI model registry (spec §22.6).
+#
+# Every entry is a *locally hosted* model. Nothing here is downloaded at
+# application start: weights are fetched only by `scripts/setup_models.py`
+# after the operator passes --accept-licenses.
+#
+# - `model_revision` is the pinned upstream commit (Hugging Face) or release tag.
+# - `files[].sha256` is verified after download. A null value means the upstream
+#   API does not publish a digest; setup computes it on first download and
+#   records it in models/registry.lock.json, and later downloads must match.
+# - `license_weights` was read from the upstream model card on 2026-12-08 by
+#   `scripts/verify_model_licenses.py`. It is not legal advice.
+# - `commercial_use_reviewed` is a human decision. Automation never sets it true.
+
+models:
+  # ------------------------------------------------------------------ voice LLM
+  - model_id: qwen3-1.7b-q8
+    capability: voice_llm
+    model_family: Qwen3
+    checkpoint: Qwen3-1.7B (GGUF Q8_0)
+    source_repo: Qwen/Qwen3-1.7B-GGUF
+    model_revision: 90862c4b9d2787eaed51d12237eafdfe7c5f6077
+    files:
+      - {name: Qwen3-1.7B-Q8_0.gguf, size: 1834426016, sha256: 061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a}
+    weights_path: llm/qwen3-1.7b-q8
+    runtime: llama.cpp
+    quantization: Q8_0
+    license_code: Apache-2.0
+    license_weights: Apache-2.0
+    license_url: https://huggingface.co/Qwen/Qwen3-1.7B-GGUF
+    commercial_use_reviewed: false
+    languages_tested: [en]
+    streaming_mode: native
+    hardware_profiles: [cpu-dev]
+    adapter: openai_compat
+    endpoint_key: voice_llm
+    capabilities: {streaming_output: true, structured_output: true, tool_calling: true}
+    settings: {context: 4096, temperature: 0.3, max_tokens: 220}
+
+  - model_id: qwen3-4b-q5km-voice
+    capability: voice_llm
+    model_family: Qwen3
+    checkpoint: Qwen3-4B (GGUF Q5_K_M)
+    source_repo: Qwen/Qwen3-4B-GGUF
+    model_revision: bc640142c66e1fdd12af0bd68f40445458f3869b
+    files:
+      - {name: Qwen3-4B-Q5_K_M.gguf, size: 2889513184, sha256: aca596860e8cb40af6539e3f2ea40df305f42515deac56d49c08d39a02e6533f}
+    weights_path: llm/qwen3-4b-q5km
+    runtime: llama.cpp
+    quantization: Q5_K_M
+    license_code: Apache-2.0
+    license_weights: Apache-2.0
+    license_url: https://huggingface.co/Qwen/Qwen3-4B-GGUF
+    commercial_use_reviewed: false
+    languages_tested: []
+    streaming_mode: native
+    hardware_profiles: [gpu-16g, gpu-24g]
+    adapter: openai_compat
+    endpoint_key: voice_llm
+    capabilities: {streaming_output: true, structured_output: true, tool_calling: true}
+    settings: {context: 8192, temperature: 0.3, max_tokens: 260}
+    notes: Not yet run by the project. First measurement happens on the GPU host.
+
+  # -------------------------------------------------------------- reasoning LLM
+  - model_id: qwen3-4b-q4km
+    capability: reasoning_llm
+    model_family: Qwen3
+    checkpoint: Qwen3-4B (GGUF Q4_K_M)
+    source_repo: Qwen/Qwen3-4B-GGUF
+    model_revision: bc640142c66e1fdd12af0bd68f40445458f3869b
+    files:
+      - {name: Qwen3-4B-Q4_K_M.gguf, size: 2497280256, sha256: 7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5}
+    weights_path: llm/qwen3-4b-q4km
+    runtime: llama.cpp
+    quantization: Q4_K_M
+    license_code: Apache-2.0
+    license_weights: Apache-2.0
+    license_url: https://huggingface.co/Qwen/Qwen3-4B-GGUF
+    commercial_use_reviewed: false
+    languages_tested: [en]
+    streaming_mode: native
+    hardware_profiles: [cpu-dev]
+    adapter: openai_compat
+    endpoint_key: reasoning_llm
+    capabilities: {streaming_output: true, structured_output: true, tool_calling: true}
+    settings: {context: 8192, temperature: 0.2, max_tokens: 700}
+
+  - model_id: qwen3-8b-q5km
+    capability: reasoning_llm
+    model_family: Qwen3
+    checkpoint: Qwen3-8B (GGUF Q5_K_M)
+    source_repo: Qwen/Qwen3-8B-GGUF
+    model_revision: 7c41481f57cb95916b40956ab2f0b139b296d974
+    files:
+      - {name: Qwen3-8B-Q5_K_M.gguf, size: 5851112224, sha256: 068bae163faa96ad48032daf4e071a6a28fe67d8dcc95367609c2ff165e52738}
+    weights_path: llm/qwen3-8b-q5km
+    runtime: llama.cpp
+    quantization: Q5_K_M
+    license_code: Apache-2.0
+    license_weights: Apache-2.0
+    license_url: https://huggingface.co/Qwen/Qwen3-8B-GGUF
+    commercial_use_reviewed: false
+    languages_tested: []
+    streaming_mode: native
+    hardware_profiles: [gpu-16g]
+    adapter: openai_compat
+    endpoint_key: reasoning_llm
+    capabilities: {streaming_output: true, structured_output: true, tool_calling: true}
+    settings: {context: 16384, temperature: 0.2, max_tokens: 1200}
+    notes: Not yet run by the project. First measurement happens on the GPU host.
+
+  - model_id: qwen3-14b-q4km
+    capability: reasoning_llm
+    model_family: Qwen3
+    checkpoint: Qwen3-14B (GGUF Q4_K_M)
+    source_repo: Qwen/Qwen3-14B-GGUF
+    model_revision: 530227a7d994db8eca5ab5ced2fb692b614357fd
+    files:
+      - {name: Qwen3-14B-Q4_K_M.gguf, size: 9001752960, sha256: 500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0}
+    weights_path: llm/qwen3-14b-q4km
+    runtime: llama.cpp
+    quantization: Q4_K_M
+    license_code: Apache-2.0
+    license_weights: Apache-2.0
+    license_url: https://huggingface.co/Qwen/Qwen3-14B-GGUF
+    commercial_use_reviewed: false
+    languages_tested: []
+    streaming_mode: native
+    hardware_profiles: [gpu-24g]
+    adapter: openai_compat
+    endpoint_key: reasoning_llm
+    capabilities: {streaming_output: true, structured_output: true, tool_calling: true}
+    settings: {context: 16384, temperature: 0.2, max_tokens: 1200}
+    notes: Not yet run by the project. First measurement happens on the GPU host.
+
+  # ------------------------------------------------------------------------ STT
+  - model_id: faster-whisper-base
+    capability: speech_to_text
+    model_family: Whisper
+    checkpoint: whisper-base (CTranslate2)
+    source_repo: Systran/faster-whisper-base
+    model_revision: ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66
+    files:
+      - {name: model.bin, size: 145217532, sha256: d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9}
+      - {name: config.json, size: 2309, sha256: 56a6d8110d311f19c8f0471e562832c7527f146b567275bfca59fcf7c184da9a}
+      - {name: tokenizer.json, size: 2203239, sha256: fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab}
+      - {name: vocabulary.txt, size: 459861, sha256: 34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913}
+    weights_path: stt/faster-whisper-base
+    runtime: faster-whisper
+    quantization: int8
+    license_code: MIT
+    license_weights: MIT
+    license_url: https://huggingface.co/Systran/faster-whisper-base
+    commercial_use_reviewed: false
+    languages_tested: [en]
+    # Partials come from re-decoding a growing buffer, not from native token streaming.
+    streaming_mode: adapter_chunked
+    hardware_profiles: [cpu-dev]
+    adapter: whisper_ws
+    endpoint_key: stt
+    capabilities: {streaming_input: true, input_transcription: true, language_detection: true}
+    settings: {device: cpu, compute_type: int8, beam_size: 1, partial_interval_ms: 900}
+
+  - model_id: faster-whisper-large-v3-turbo
+    capability: speech_to_text
+    model_family: Whisper
+    checkpoint: whisper-large-v3-turbo (CTranslate2)
+    source_repo: deepdml/faster-whisper-large-v3-turbo-ct2
+    model_revision: 4df90f75321148c3a29a9e2351b7ddf8f5b115a8
+    files:
+      - {name: model.bin, size: 1617884929, sha256: e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da}
+      - {name: config.json, size: 2263, sha256: null}
+      - {name: preprocessor_config.json, size: 340, sha256: null}
+      - {name: tokenizer.json, size: 2710337, sha256: null}
+      - {name: vocabulary.json, size: 1068114, sha256: null}
+    weights_path: stt/faster-whisper-large-v3-turbo
+    runtime: faster-whisper
+    quantization: float16
+    license_code: MIT
+    license_weights: MIT
+    license_url: https://huggingface.co/deepdml/faster-whisper-large-v3-turbo-ct2
+    commercial_use_reviewed: false
+    languages_tested: []
+    streaming_mode: adapter_chunked
+    hardware_profiles: [gpu-16g, gpu-24g]
+    adapter: whisper_ws
+    endpoint_key: stt
+    capabilities: {streaming_input: true, input_transcription: true, language_detection: true}
+    settings: {device: cuda, compute_type: float16, beam_size: 3, partial_interval_ms: 400}
+    notes: Community CTranslate2 conversion of openai/whisper-large-v3-turbo. Not yet run by the project.
+
+  # ------------------------------------------------------------------------ TTS
+  - model_id: kokoro-82m-fp32
+    capability: text_to_speech
+    model_family: Kokoro
+    checkpoint: Kokoro-82M v1.0 (ONNX fp32)
+    source_repo: github:thewh1teagle/kokoro-onnx
+    model_revision: model-files-v1.0
+    files:
+      - {name: kokoro-v1.0.onnx, size: 325532387, sha256: 7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5, url: "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx"}
+      - {name: voices-v1.0.bin, size: 28214398, sha256: bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d, url: "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"}
+    weights_path: tts/kokoro-82m-fp32
+    runtime: onnxruntime
+    quantization: none
+    license_code: MIT
+    license_weights: Apache-2.0
+    license_url: https://huggingface.co/hexgrad/Kokoro-82M
+    commercial_use_reviewed: false
+    languages_tested: [en]
+    # One request per sentence. Audio for a sentence arrives when it is synthesised.
+    streaming_mode: sentence_chunked
+    hardware_profiles: [cpu-dev, gpu-16g, gpu-24g]
+    adapter: kokoro_http
+    endpoint_key: tts
+    capabilities: {streaming_output: true, voice_selection: true, barge_in: true}
+    settings: {model_file: kokoro-v1.0.onnx, voices_file: voices-v1.0.bin, sample_rate: 24000}
+    notes: ONNX export distributed by the kokoro-onnx project; weights originate from hexgrad/Kokoro-82M (Apache-2.0). Voice cloning is not exposed.
+
+  - model_id: kokoro-82m-int8
+    capability: text_to_speech
+    model_family: Kokoro
+    checkpoint: Kokoro-82M v1.0 (ONNX int8)
+    source_repo: github:thewh1teagle/kokoro-onnx
+    model_revision: model-files-v1.0
+    files:
+      - {name: kokoro-v1.0.int8.onnx, size: 92361271, sha256: null, url: "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx"}
+      - {name: voices-v1.0.bin, size: 28214398, sha256: bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d, url: "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"}
+    weights_path: tts/kokoro-82m-int8
+    runtime: onnxruntime
+    quantization: int8
+    license_code: MIT
+    license_weights: Apache-2.0
+    license_url: https://huggingface.co/hexgrad/Kokoro-82M
+    commercial_use_reviewed: false
+    languages_tested: [en]
+    streaming_mode: sentence_chunked
+    hardware_profiles: [cpu-dev]
+    adapter: kokoro_http
+    endpoint_key: tts
+    capabilities: {streaming_output: true, voice_selection: true, barge_in: true}
+    settings: {model_file: kokoro-v1.0.int8.onnx, voices_file: voices-v1.0.bin, sample_rate: 24000}
+
+  # ----------------------------------------------------- embeddings / reranker
+  - model_id: bge-m3-q4km
+    capability: embeddings
+    model_family: BGE-M3
+    checkpoint: bge-m3 (GGUF Q4_K_M)
+    source_repo: gpustack/bge-m3-GGUF
+    model_revision: 2d48f1737679ad900d5c26c5aad5410e9c70fdca
+    files:
+      - {name: bge-m3-Q4_K_M.gguf, size: 437778496, sha256: 6d39681b26c61279ac1f82db35a04a05009e94c415b51c858ff571489a82fc06}
+    weights_path: embeddings/bge-m3-q4km
+    runtime: llama.cpp
+    quantization: Q4_K_M
+    license_code: MIT
+    license_weights: MIT
+    license_url: https://huggingface.co/BAAI/bge-m3
+    commercial_use_reviewed: false
+    languages_tested: [en]
+    streaming_mode: none
+    hardware_profiles: [cpu-dev, gpu-16g, gpu-24g]
+    adapter: openai_compat_embeddings
+    endpoint_key: embeddings
+    settings: {dimension: 1024, normalize: true, metric: cosine, dense_only: true}
+    notes: Community GGUF conversion of BAAI/bge-m3. Dense vectors only; sparse and ColBERT heads are not used.
+
+  - model_id: bge-reranker-v2-m3-q4km
+    capability: reranker
+    model_family: BGE Reranker
+    checkpoint: bge-reranker-v2-m3 (GGUF Q4_K_M)
+    source_repo: gpustack/bge-reranker-v2-m3-GGUF
+    model_revision: 3093af03b1a635e67b084b1d8c03c5f5e020fd05
+    files:
+      - {name: bge-reranker-v2-m3-Q4_K_M.gguf, size: 438376864, sha256: e186a244ed455b4ab66ec64339ce7427a6ae13f5c0b5e544de96e50f0f8b3673}
+    weights_path: rerankers/bge-reranker-v2-m3-q4km
+    runtime: llama.cpp
+    quantization: Q4_K_M
+    license_code: Apache-2.0
+    license_weights: Apache-2.0
+    license_url: https://huggingface.co/BAAI/bge-reranker-v2-m3
+    commercial_use_reviewed: false
+    languages_tested: [en]
+    streaming_mode: none
+    hardware_profiles: [cpu-dev, gpu-16g, gpu-24g]
+    adapter: llama_cpp_rerank
+    endpoint_key: reranker
+    notes: Community GGUF conversion of BAAI/bge-reranker-v2-m3.
+
+  # ------------------------------------------------------------------------ VAD
+  - model_id: silero-vad
+    capability: vad
+    model_family: Silero VAD
+    checkpoint: silero-vad v5 (ONNX)
+    source_repo: onnx-community/silero-vad
+    model_revision: e71cae966052b992a7eca6b17738916ce0eca4ec
+    files:
+      - {name: onnx/model.onnx, size: 2243022, sha256: a4a068cd6cf1ea8355b84327595838ca748ec29a25bc91fc82e6c299ccdc5808}
+    weights_path: vad/silero-vad
+    runtime: onnxruntime
+    quantization: none
+    license_code: MIT
+    license_weights: MIT
+    license_url: https://github.com/snakers4/silero-vad
+    commercial_use_reviewed: false
+    streaming_mode: native
+    hardware_profiles: [cpu-dev, gpu-16g, gpu-24g]
+    adapter: silero_onnx
+    capabilities: {streaming_input: true, turn_detection: true}
+    settings: {model_file: onnx/model.onnx, window_samples: 512}
+    notes: ONNX mirror of snakers4/silero-vad. Runs in-process in the voice agent on CPU.
+
+  - model_id: webrtc-vad
+    capability: vad
+    model_family: WebRTC VAD
+    checkpoint: webrtcvad (no weights)
+    model_revision: pip:webrtcvad-wheels
+    weights_path: ""
+    runtime: webrtcvad
+    license_code: MIT
+    license_weights: BSD-3-Clause
+    license_url: https://github.com/daanzu/py-webrtcvad-wheels
+    commercial_use_reviewed: false
+    streaming_mode: native
+    hardware_profiles: [cpu-dev, gpu-16g, gpu-24g]
+    adapter: webrtc
+    capabilities: {streaming_input: true, turn_detection: true}
+    settings: {aggressiveness: 2}
+    notes: Lightweight CPU fallback when the Silero model file is unavailable.
+
+  # ---------------------------------------------- candidates, not implemented
+  - model_id: qwen3-asr
+    capability: speech_to_text
+    model_family: Qwen3-ASR
+    checkpoint: unselected
+    model_revision: unpinned
+    weights_path: ""
+    runtime: transformers
+    streaming_mode: none
+    adapter: not_implemented
+    enabled: false
+    notes: Benchmark candidate (spec §22.3). No adapter yet; licence and streaming backend not verified.
+
+  - model_id: qwen3-tts
+    capability: text_to_speech
+    model_family: Qwen3-TTS
+    checkpoint: unselected
+    model_revision: unpinned
+    weights_path: ""
+    runtime: transformers
+    streaming_mode: none
+    adapter: not_implemented
+    enabled: false
+    notes: Benchmark candidate (spec §22.3). No adapter yet; voice cloning terms not reviewed.
+
+  - model_id: moshi
+    capability: speech_to_speech
+    model_family: Kyutai Moshi
+    checkpoint: unselected
+    source_repo: kyutai/moshiko-pytorch-bf16
+    model_revision: unpinned
+    weights_path: ""
+    runtime: moshi
+    license_weights: CC-BY-4.0
+    streaming_mode: native
+    adapter: not_implemented
+    enabled: false
+    notes: Native speech-to-speech candidate for the GPU host. Interface exists (V2VProvider); no adapter yet.
+
+  # -------------------------------------------- mocks (never a real provider)
+  - {model_id: mock-voice-llm, capability: voice_llm, model_family: Mock, checkpoint: rule-based, model_revision: n/a, weights_path: "", runtime: in-process, adapter: mock, is_mock: true, license_code: project, license_weights: n/a, streaming_mode: native, hardware_profiles: [mock], capabilities: {streaming_output: true, structured_output: true}, notes: "MOCK. Deterministic keyword router for tests. Not a language model."}
+  - {model_id: mock-reasoning-llm, capability: reasoning_llm, model_family: Mock, checkpoint: rule-based, model_revision: n/a, weights_path: "", runtime: in-process, adapter: mock, is_mock: true, license_code: project, license_weights: n/a, streaming_mode: native, hardware_profiles: [mock], capabilities: {streaming_output: true, structured_output: true}, notes: "MOCK. Returns canned structured results built from retrieved text."}
+  - {model_id: mock-stt, capability: speech_to_text, model_family: Mock, checkpoint: scripted, model_revision: n/a, weights_path: "", runtime: in-process, adapter: mock, is_mock: true, license_code: project, license_weights: n/a, streaming_mode: adapter_chunked, hardware_profiles: [mock], capabilities: {streaming_input: true, input_transcription: true}, notes: "MOCK. Emits scripted transcripts; does not recognise speech."}
+  - {model_id: mock-tts, capability: text_to_speech, model_family: Mock, checkpoint: tone, model_revision: n/a, weights_path: "", runtime: in-process, adapter: mock, is_mock: true, license_code: project, license_weights: n/a, streaming_mode: sentence_chunked, hardware_profiles: [mock], capabilities: {streaming_output: true, barge_in: true}, notes: "MOCK. Emits a tone whose length tracks the text; not speech."}
+  - {model_id: mock-embeddings, capability: embeddings, model_family: Mock, checkpoint: hashing, model_revision: n/a, weights_path: "", runtime: in-process, adapter: mock, is_mock: true, license_code: project, license_weights: n/a, hardware_profiles: [mock], settings: {dimension: 1024, normalize: true, metric: cosine}, notes: "MOCK. Hashed bag-of-words vectors; lexical overlap only."}
+  - {model_id: mock-reranker, capability: reranker, model_family: Mock, checkpoint: overlap, model_revision: n/a, weights_path: "", runtime: in-process, adapter: mock, is_mock: true, license_code: project, license_weights: n/a, hardware_profiles: [mock], notes: "MOCK. Token-overlap scoring."}
+  - {model_id: energy-vad, capability: vad, model_family: Mock, checkpoint: rms-threshold, model_revision: n/a, weights_path: "", runtime: in-process, adapter: energy, is_mock: true, license_code: project, license_weights: n/a, streaming_mode: native, hardware_profiles: [mock], capabilities: {streaming_input: true, turn_detection: true}, settings: {rms_threshold: 500}, notes: "MOCK. Energy threshold; deterministic for tests."}
+  - {model_id: mock-v2v, capability: speech_to_speech, model_family: Mock, checkpoint: scripted, model_revision: n/a, weights_path: "", runtime: in-process, adapter: mock, is_mock: true, enabled: false, license_code: project, license_weights: n/a, streaming_mode: native, hardware_profiles: [mock], capabilities: {streaming_input: true, streaming_output: true, barge_in: true, output_transcription: true}, notes: "MOCK. Disabled by default. Exists to test mode switching and capability fallback; not a speech-to-speech model."}

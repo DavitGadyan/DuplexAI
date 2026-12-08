@@ -1,0 +1,49 @@
+# Optional Kubernetes egress policy (spec §22.8). Docker Compose gets the same
+# effect from `internal: true` on the inference network; this file is the
+# equivalent for a cluster. It has not been applied to a cluster by the project.
+#
+# Label the model-serving pods `duplex.ai/tier: inference`, the platform pods
+# `duplex.ai/tier: platform`, and apply in the DuplexAI namespace.
+
+# Model servers: no egress at all. They receive requests; they never originate any.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: inference-deny-all-egress
+spec:
+  podSelector:
+    matchLabels:
+      duplex.ai/tier: inference
+  policyTypes: [Egress, Ingress]
+  egress: []
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              duplex.ai/tier: platform
+---
+# Platform pods (api, reasoning-agent, event-worker): only cluster DNS and pods in this namespace.
+# Customer-authorised tool integrations that need an external host get their own,
+# explicit policy per destination. They are tools, not inference.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: platform-internal-egress-only
+spec:
+  podSelector:
+    matchLabels:
+      duplex.ai/tier: platform
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector: {}
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}

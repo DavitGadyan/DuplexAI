@@ -1,0 +1,141 @@
+# DuplexAI platform configuration (spec §22.8).
+#
+# Loaded by every service at start-up. `validate_local_only()` refuses to start
+# if anything here would send inference outside the deployment.
+
+deployment:
+  mode: self_hosted
+  external_model_apis: false
+  runtime_model_downloads: false
+  external_telemetry: false
+  hosted_fallbacks: false
+  allowed_inference_hosts: []
+
+# Docker-network service names. None of these ports are published.
+inference:
+  voice_llm:
+    endpoint: http://llm-voice:8001/v1
+    timeout_s: 60
+  reasoning_llm:
+    endpoint: http://llm-reasoning:8002/v1
+    timeout_s: 300
+  stt:
+    endpoint: http://stt:8003
+    timeout_s: 60
+  tts:
+    endpoint: http://tts:8004
+    timeout_s: 60
+  embeddings:
+    endpoint: http://embeddings:8005/v1
+    timeout_s: 60
+  reranker:
+    endpoint: http://reranker:8006/v1
+    timeout_s: 60
+
+# Hardware profiles: capability -> model_id in models/registry.yaml.
+# DUPLEX_PROFILE selects one. `fallbacks` name a *local* model tried when the
+# primary cannot be loaded; there is no hosted fallback.
+profiles:
+  cpu-dev:
+    voice_llm: qwen3-1.7b-q8
+    reasoning_llm: qwen3-4b-q4km
+    stt: faster-whisper-base
+    tts: kokoro-82m-fp32
+    embeddings: bge-m3-q4km
+    reranker: bge-reranker-v2-m3-q4km
+    vad: silero-vad
+    vad_fallback: webrtc-vad
+  gpu-16g:
+    voice_llm: qwen3-4b-q5km-voice
+    reasoning_llm: qwen3-8b-q5km
+    stt: faster-whisper-large-v3-turbo
+    tts: kokoro-82m-fp32
+    embeddings: bge-m3-q4km
+    reranker: bge-reranker-v2-m3-q4km
+    vad: silero-vad
+    vad_fallback: webrtc-vad
+  gpu-24g:
+    voice_llm: qwen3-4b-q5km-voice
+    reasoning_llm: qwen3-14b-q4km
+    stt: faster-whisper-large-v3-turbo
+    tts: kokoro-82m-fp32
+    embeddings: bge-m3-q4km
+    reranker: bge-reranker-v2-m3-q4km
+    vad: silero-vad
+    vad_fallback: webrtc-vad
+  # In-process mock adapters. For automated tests and UI work without weights.
+  mock:
+    voice_llm: mock-voice-llm
+    reasoning_llm: mock-reasoning-llm
+    stt: mock-stt
+    tts: mock-tts
+    embeddings: mock-embeddings
+    reranker: mock-reranker
+    vad: energy-vad
+
+voice:
+  vad_threshold: 0.5
+  min_speech_ms: 120
+  barge_in_min_speech_ms: 220
+  endpoint_silence_ms: 700
+  max_turn_ms: 30000
+  pre_roll_ms: 300
+  idle_timeout_s: 600
+  response_budget_ms: 6000
+  max_history_turns: 10
+  max_say_chars: 600
+  default_voice: af_heart
+  default_language: en
+
+tasks:
+  default_deadline_ms: 90000
+  max_concurrent_per_session: 3
+  worker_concurrency: 2
+  approval_timeout_ms: 60000
+  max_deliver: 3
+  cancel_grace_ms: 5000
+  progress_spoken: false
+  listener_window_segments: 6
+  listener_window_seconds: 45
+
+reasoning:
+  max_passages: 6
+  max_passage_chars: 700
+  max_search_queries: 3
+  plan_max_tokens: 300
+  answer_max_chars: 1200
+  max_findings: 4
+  result_max_tokens: 1300
+
+# Per-profile overrides of the sections above. A CPU-only workstation needs a
+# longer task deadline and a smaller reasoning prompt: on CPU, prompt evaluation
+# (not generation) is what makes a background answer slow.
+profile_tuning:
+  cpu-dev:
+    tasks:
+      default_deadline_ms: 600000
+      worker_concurrency: 1
+    reasoning:
+      max_passages: 4
+      max_passage_chars: 420
+      max_search_queries: 2
+      plan_max_tokens: 160
+      answer_max_chars: 360
+      max_findings: 2
+      result_max_tokens: 700
+    voice:
+      response_budget_ms: 8000
+  mock:
+    tasks:
+      default_deadline_ms: 90000
+
+sessions:
+  token_ttl_s: 900
+  recovery_window_s: 60
+  max_sessions_total: 8
+  max_sessions_per_org: 4
+  max_app_events_per_minute: 120
+
+retention:
+  default_days: 30
+  sweep_interval_s: 3600

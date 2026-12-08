@@ -1,0 +1,9 @@
+packages:
+  - "apps/*"
+  - "packages/js-sdk"
+  - "packages/react-sdk"
+
+# Packages allowed to run install scripts (native binaries for the build toolchain).
+allowBuilds:
+  esbuild: true
+  sharp: true

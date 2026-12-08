@@ -1,0 +1,24 @@
+# NVIDIA GPU override. Layer on top of compose.yaml:
+#
+#   docker compose -f compose.yaml -f compose.gpu.yaml --env-file ../../.env \
+#     --env-file profiles/gpu-24g.env --profile models up -d
+#
+# Requires the NVIDIA Container Toolkit on the host. This file has not been run
+# by the project: it was written on a machine without a GPU. `make doctor`
+# checks the prerequisites and `make benchmark` measures the result.
+
+x-gpu: &gpu
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: all
+            capabilities: [gpu]
+
+services:
+  llm-voice: *gpu
+  llm-reasoning: *gpu
+  embeddings: *gpu
+  reranker: *gpu
+  stt: *gpu

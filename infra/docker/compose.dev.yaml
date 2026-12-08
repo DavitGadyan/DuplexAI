@@ -1,0 +1,25 @@
+# Development override: run the Python services from the working tree instead of
+# the code baked into the image, so a code change only needs a container restart.
+#
+#   docker compose -f compose.yaml -f compose.dev.yaml ... up -d
+
+x-src: &src
+  volumes:
+    - ../../packages:/app/packages:ro
+    - ../../services:/app/services:ro
+    - ../../scripts:/app/scripts:ro
+    - ../../infra/config:/app/infra/config:ro
+    - ../../infra/migrations:/app/infra/migrations:ro
+    - ../../models/registry.yaml:/app/models/registry.yaml:ro
+    - ../../models/evaluation:/app/models/evaluation:ro
+    - ../../demo:/app/demo:ro
+    - ../../examples:/app/examples:ro
+    - ${DUPLEX_MODELS_DIR:-../../models/weights}:/models:ro
+
+services:
+  migrate: *src
+  api: *src
+  reasoning-agent: *src
+  event-worker: *src
+  stt: *src
+  tts: *src

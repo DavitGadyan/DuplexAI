@@ -1,0 +1,10 @@
+.git
+.venv
+**/node_modules
+**/.next
+**/__pycache__
+models/weights
+.env
+.duplex-seed.json
+tests/load/results
+*.log

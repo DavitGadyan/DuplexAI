@@ -1,0 +1,6 @@
+"""Database access: SQLAlchemy models, engine/session factory, tenant-scoped repository."""
+
+from .engine import Database, get_database
+from .models import Base
+
+__all__ = ["Base", "Database", "get_database"]

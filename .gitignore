@@ -1,0 +1,39 @@
+# secrets and local state
+.env
+.duplex-seed.json
+.env.local
+*.pem
+
+# model weights are downloaded by scripts/setup_models.py, never committed
+models/weights/
+models/registry.lock.json.tmp
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.turbo/
+playwright-report/
+test-results/
+
+# generated
+tests/load/results/
+models/evaluation/**/results-*.json
+.DS_Store
+
+# local browser automation output
+.playwright-mcp/
+
+# Design-critic captures (screenshots); the CRITIQUE*.md reports are kept
+apps/web/verify/critique*/

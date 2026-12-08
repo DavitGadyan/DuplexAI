@@ -1,0 +1,3019 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DuplexAI contracts",
+  "schema_version": "1.0",
+  "events": {
+    "agent.action": {
+      "payload": "AgentAction",
+      "durable": true,
+      "category": "application"
+    },
+    "agent.action.rejected": {
+      "payload": "AgentActionRejected",
+      "durable": true,
+      "category": "application"
+    },
+    "agent.delegate": {
+      "payload": "AgentDelegate",
+      "durable": true,
+      "category": "task"
+    },
+    "agent.interrupted": {
+      "payload": "AgentInterrupted",
+      "durable": true,
+      "category": "conversation"
+    },
+    "agent.response.completed": {
+      "payload": "AgentResponseCompleted",
+      "durable": true,
+      "category": "conversation"
+    },
+    "agent.response.delta": {
+      "payload": "AgentResponseDelta",
+      "durable": false,
+      "category": "conversation"
+    },
+    "agent.response.started": {
+      "payload": "AgentResponseStarted",
+      "durable": true,
+      "category": "conversation"
+    },
+    "agent.state": {
+      "payload": "AgentState",
+      "durable": false,
+      "category": "conversation"
+    },
+    "app.action.completed": {
+      "payload": "AppActionCompleted",
+      "durable": true,
+      "category": "application"
+    },
+    "app.action.failed": {
+      "payload": "AppActionFailed",
+      "durable": true,
+      "category": "application"
+    },
+    "app.event": {
+      "payload": "AppEvent",
+      "durable": true,
+      "category": "application"
+    },
+    "audio.input.ended": {
+      "payload": "AudioInputEnded",
+      "durable": true,
+      "category": "audio"
+    },
+    "audio.input.started": {
+      "payload": "AudioInputStarted",
+      "durable": true,
+      "category": "audio"
+    },
+    "audio.output.cancelled": {
+      "payload": "AudioOutputCancelled",
+      "durable": true,
+      "category": "audio"
+    },
+    "audio.output.ended": {
+      "payload": "AudioOutputEnded",
+      "durable": true,
+      "category": "audio"
+    },
+    "audio.output.started": {
+      "payload": "AudioOutputStarted",
+      "durable": true,
+      "category": "audio"
+    },
+    "error": {
+      "payload": "ErrorPayload",
+      "durable": true,
+      "category": "error"
+    },
+    "listener.insight": {
+      "payload": "ListenerInsightPayload",
+      "durable": true,
+      "category": "listener"
+    },
+    "session.connected": {
+      "payload": "SessionConnected",
+      "durable": true,
+      "category": "transport"
+    },
+    "session.created": {
+      "payload": "SessionCreated",
+      "durable": true,
+      "category": "transport"
+    },
+    "session.ended": {
+      "payload": "SessionEnded",
+      "durable": true,
+      "category": "transport"
+    },
+    "session.reconnected": {
+      "payload": "SessionConnected",
+      "durable": true,
+      "category": "transport"
+    },
+    "speaker.detected": {
+      "payload": "SpeakerDetected",
+      "durable": true,
+      "category": "speech"
+    },
+    "speech.started": {
+      "payload": "SpeechStarted",
+      "durable": true,
+      "category": "speech"
+    },
+    "speech.stopped": {
+      "payload": "SpeechStopped",
+      "durable": true,
+      "category": "speech"
+    },
+    "task.cancellation_requested": {
+      "payload": "TaskLifecycle",
+      "durable": true,
+      "category": "task"
+    },
+    "task.cancelled": {
+      "payload": "TaskCancelled",
+      "durable": true,
+      "category": "task"
+    },
+    "task.completed": {
+      "payload": "TaskCompleted",
+      "durable": true,
+      "category": "task"
+    },
+    "task.failed": {
+      "payload": "TaskFailed",
+      "durable": true,
+      "category": "task"
+    },
+    "task.progress": {
+      "payload": "TaskProgress",
+      "durable": true,
+      "category": "task"
+    },
+    "task.queued": {
+      "payload": "TaskLifecycle",
+      "durable": true,
+      "category": "task"
+    },
+    "task.started": {
+      "payload": "TaskLifecycle",
+      "durable": true,
+      "category": "task"
+    },
+    "task.superseded": {
+      "payload": "TaskSuperseded",
+      "durable": true,
+      "category": "task"
+    },
+    "task.waiting_for_tool": {
+      "payload": "TaskLifecycle",
+      "durable": true,
+      "category": "task"
+    },
+    "tool.approved": {
+      "payload": "ToolEvent",
+      "durable": true,
+      "category": "tool"
+    },
+    "tool.completed": {
+      "payload": "ToolEvent",
+      "durable": true,
+      "category": "tool"
+    },
+    "tool.denied": {
+      "payload": "ToolEvent",
+      "durable": true,
+      "category": "tool"
+    },
+    "tool.failed": {
+      "payload": "ToolEvent",
+      "durable": true,
+      "category": "tool"
+    },
+    "tool.requested": {
+      "payload": "ToolEvent",
+      "durable": true,
+      "category": "tool"
+    },
+    "tool.started": {
+      "payload": "ToolEvent",
+      "durable": true,
+      "category": "tool"
+    },
+    "transcript.final": {
+      "payload": "Transcript",
+      "durable": true,
+      "category": "speech"
+    },
+    "transcript.partial": {
+      "payload": "Transcript",
+      "durable": false,
+      "category": "speech"
+    },
+    "transport.error": {
+      "payload": "TransportError",
+      "durable": true,
+      "category": "transport"
+    },
+    "turn.completed": {
+      "payload": "TurnCompleted",
+      "durable": true,
+      "category": "conversation"
+    },
+    "turn.started": {
+      "payload": "TurnStarted",
+      "durable": true,
+      "category": "conversation"
+    }
+  },
+  "app_event_names": [
+    "app.page_changed",
+    "app.user_selection",
+    "app.form_updated",
+    "app.context_updated",
+    "app.user_confirmed",
+    "app.user_rejected",
+    "app.action_completed",
+    "app.action_failed"
+  ],
+  "actions": {
+    "ui.show_card": {
+      "kind": "presentation",
+      "requires_confirmation": false,
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "card_id": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.:\\-/]+$"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "findings": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "properties": {
+                "claim": {
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                "evidence": {
+                  "type": "array",
+                  "maxItems": 8,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                }
+              },
+              "required": [
+                "claim"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "citations": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "pattern": "^[A-Za-z0-9_.:\\-/]+$"
+                },
+                "locator": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "quote": {
+                  "type": "string",
+                  "maxLength": 2000
+                }
+              },
+              "required": [
+                "source_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "task_id": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.:\\-/]+$"
+          },
+          "follow_up": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ui.update_component": {
+      "kind": "presentation",
+      "requires_confirmation": false,
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "component_id": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.:\\-/]+$"
+          },
+          "props": {
+            "type": "object",
+            "maxProperties": 20
+          }
+        },
+        "required": [
+          "component_id",
+          "props"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ui.navigate": {
+      "kind": "presentation",
+      "requires_confirmation": false,
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 200,
+            "pattern": "^/[A-Za-z0-9_\\-/]*$"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ui.highlight": {
+      "kind": "presentation",
+      "requires_confirmation": false,
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.:\\-/]+$"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 500,
+            "maximum": 30000
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ui.open_modal": {
+      "kind": "presentation",
+      "requires_confirmation": false,
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "modal": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.:\\-/]+$"
+          },
+          "props": {
+            "type": "object",
+            "maxProperties": 20
+          }
+        },
+        "required": [
+          "modal"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ui.populate_form": {
+      "kind": "presentation",
+      "requires_confirmation": false,
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.:\\-/]+$"
+          },
+          "values": {
+            "type": "object",
+            "maxProperties": 30,
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "required": [
+          "form_id",
+          "values"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ui.request_confirmation": {
+      "kind": "presentation",
+      "requires_confirmation": false,
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "confirm_label": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "reject_label": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "details": {
+            "type": "object",
+            "maxProperties": 20
+          }
+        },
+        "required": [
+          "title",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "workflow.start": {
+      "kind": "side_effect",
+      "requires_confirmation": true,
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "workflow": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.:\\-/]+$"
+          },
+          "input": {
+            "type": "object",
+            "maxProperties": 30
+          }
+        },
+        "required": [
+          "workflow"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "workflow.cancel": {
+      "kind": "side_effect",
+      "requires_confirmation": true,
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "workflow_run_id": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.:\\-/]+$"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "workflow_run_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "notification.show": {
+      "kind": "presentation",
+      "requires_confirmation": false,
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "info",
+              "success",
+              "warning",
+              "error"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "client_message": {
+    "discriminator": {
+      "mapping": {
+        "app.event": "#/$defs/AppEventMessage",
+        "audio.start": "#/$defs/AudioStart",
+        "audio.stop": "#/$defs/AudioStop",
+        "ping": "#/$defs/Ping",
+        "playback.progress": "#/$defs/PlaybackProgress",
+        "session.join": "#/$defs/SessionJoin",
+        "task.cancel": "#/$defs/TaskCancel",
+        "text.input": "#/$defs/TextInput"
+      },
+      "propertyName": "type"
+    },
+    "oneOf": [
+      {
+        "$ref": "#/$defs/SessionJoin"
+      },
+      {
+        "$ref": "#/$defs/AudioStart"
+      },
+      {
+        "$ref": "#/$defs/AudioStop"
+      },
+      {
+        "$ref": "#/$defs/TextInput"
+      },
+      {
+        "$ref": "#/$defs/AppEventMessage"
+      },
+      {
+        "$ref": "#/$defs/TaskCancel"
+      },
+      {
+        "$ref": "#/$defs/PlaybackProgress"
+      },
+      {
+        "$ref": "#/$defs/Ping"
+      }
+    ]
+  },
+  "$defs": {
+    "ActionBody": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ActionBody",
+      "type": "object"
+    },
+    "ActionItem": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "owner_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Label"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "ActionItem",
+      "type": "object"
+    },
+    "AgentAction": {
+      "properties": {
+        "action_id": {
+          "title": "Action Id",
+          "type": "string"
+        },
+        "action": {
+          "$ref": "#/$defs/ActionBody"
+        },
+        "kind": {
+          "default": "presentation",
+          "enum": [
+            "presentation",
+            "side_effect"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "requires_confirmation": {
+          "default": false,
+          "title": "Requires Confirmation",
+          "type": "boolean"
+        },
+        "idempotency_key": {
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "origin": {
+          "default": "voice_agent",
+          "enum": [
+            "voice_agent",
+            "reasoning_agent",
+            "system"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "tool_execution_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool Execution Id"
+        }
+      },
+      "required": [
+        "action_id",
+        "action",
+        "idempotency_key"
+      ],
+      "title": "AgentAction",
+      "type": "object"
+    },
+    "AgentActionRejected": {
+      "properties": {
+        "action_name": {
+          "title": "Action Name",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "unregistered",
+            "schema_invalid",
+            "not_permitted",
+            "disabled"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        },
+        "origin": {
+          "default": "voice_agent",
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action_name",
+        "reason"
+      ],
+      "title": "AgentActionRejected",
+      "type": "object"
+    },
+    "AgentDelegate": {
+      "properties": {
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "task_version": {
+          "title": "Task Version",
+          "type": "integer"
+        },
+        "kind": {
+          "default": "research",
+          "title": "Kind",
+          "type": "string"
+        },
+        "query": {
+          "title": "Query",
+          "type": "string"
+        },
+        "constraints": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Constraints",
+          "type": "array"
+        },
+        "deadline_ms": {
+          "title": "Deadline Ms",
+          "type": "integer"
+        },
+        "supersedes_version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes Version"
+        }
+      },
+      "required": [
+        "task_id",
+        "task_version",
+        "query",
+        "deadline_ms"
+      ],
+      "title": "AgentDelegate",
+      "type": "object"
+    },
+    "AgentInterrupted": {
+      "properties": {
+        "response_id": {
+          "title": "Response Id",
+          "type": "string"
+        },
+        "generation_id": {
+          "title": "Generation Id",
+          "type": "integer"
+        },
+        "spoken_text": {
+          "title": "Spoken Text",
+          "type": "string"
+        },
+        "played_ms": {
+          "title": "Played Ms",
+          "type": "integer"
+        },
+        "reason": {
+          "default": "barge_in",
+          "enum": [
+            "barge_in",
+            "superseded"
+          ],
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "response_id",
+        "generation_id",
+        "spoken_text",
+        "played_ms"
+      ],
+      "title": "AgentInterrupted",
+      "type": "object"
+    },
+    "AgentResponseCompleted": {
+      "properties": {
+        "response_id": {
+          "title": "Response Id",
+          "type": "string"
+        },
+        "generation_id": {
+          "title": "Generation Id",
+          "type": "integer"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "route": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Route"
+        },
+        "status": {
+          "default": "completed",
+          "enum": [
+            "completed",
+            "interrupted",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "metrics": {
+          "$ref": "#/$defs/TurnMetrics"
+        }
+      },
+      "required": [
+        "response_id",
+        "generation_id",
+        "text"
+      ],
+      "title": "AgentResponseCompleted",
+      "type": "object"
+    },
+    "AgentResponseDelta": {
+      "properties": {
+        "response_id": {
+          "title": "Response Id",
+          "type": "string"
+        },
+        "generation_id": {
+          "title": "Generation Id",
+          "type": "integer"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "response_id",
+        "generation_id",
+        "text"
+      ],
+      "title": "AgentResponseDelta",
+      "type": "object"
+    },
+    "AgentResponseStarted": {
+      "properties": {
+        "response_id": {
+          "title": "Response Id",
+          "type": "string"
+        },
+        "generation_id": {
+          "title": "Generation Id",
+          "type": "integer"
+        },
+        "reason": {
+          "default": "user_turn",
+          "enum": [
+            "user_turn",
+            "task_result",
+            "task_update",
+            "system"
+          ],
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "response_id",
+        "generation_id"
+      ],
+      "title": "AgentResponseStarted",
+      "type": "object"
+    },
+    "AgentState": {
+      "properties": {
+        "state": {
+          "enum": [
+            "idle",
+            "listening",
+            "thinking",
+            "speaking"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "title": "AgentState",
+      "type": "object"
+    },
+    "AppActionCompleted": {
+      "properties": {
+        "action_id": {
+          "title": "Action Id",
+          "type": "string"
+        },
+        "result": {
+          "additionalProperties": true,
+          "title": "Result",
+          "type": "object"
+        }
+      },
+      "required": [
+        "action_id"
+      ],
+      "title": "AppActionCompleted",
+      "type": "object"
+    },
+    "AppActionFailed": {
+      "properties": {
+        "action_id": {
+          "title": "Action Id",
+          "type": "string"
+        },
+        "error": {
+          "title": "Error",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action_id",
+        "error"
+      ],
+      "title": "AppActionFailed",
+      "type": "object"
+    },
+    "AppEvent": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "AppEvent",
+      "type": "object"
+    },
+    "AppEventMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "app.event",
+          "title": "Type",
+          "type": "string"
+        },
+        "event_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Event Id"
+        },
+        "name": {
+          "enum": [
+            "app.page_changed",
+            "app.user_selection",
+            "app.form_updated",
+            "app.context_updated",
+            "app.user_confirmed",
+            "app.user_rejected",
+            "app.action_completed",
+            "app.action_failed"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "name"
+      ],
+      "title": "AppEventMessage",
+      "type": "object"
+    },
+    "AudioFormat": {
+      "additionalProperties": false,
+      "description": "Every audio stream declares its format (spec \u00a78.1).",
+      "properties": {
+        "encoding": {
+          "const": "pcm16",
+          "default": "pcm16",
+          "title": "Encoding",
+          "type": "string"
+        },
+        "sample_rate": {
+          "default": 16000,
+          "enum": [
+            16000,
+            24000
+          ],
+          "title": "Sample Rate",
+          "type": "integer"
+        },
+        "channels": {
+          "const": 1,
+          "default": 1,
+          "title": "Channels",
+          "type": "integer"
+        },
+        "frame_ms": {
+          "default": 20,
+          "maximum": 120,
+          "minimum": 10,
+          "title": "Frame Ms",
+          "type": "integer"
+        }
+      },
+      "title": "AudioFormat",
+      "type": "object"
+    },
+    "AudioInputEnded": {
+      "properties": {
+        "frames": {
+          "default": 0,
+          "title": "Frames",
+          "type": "integer"
+        },
+        "duration_ms": {
+          "default": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        }
+      },
+      "title": "AudioInputEnded",
+      "type": "object"
+    },
+    "AudioInputStarted": {
+      "properties": {
+        "format": {
+          "$ref": "#/$defs/AudioFormat"
+        }
+      },
+      "required": [
+        "format"
+      ],
+      "title": "AudioInputStarted",
+      "type": "object"
+    },
+    "AudioOutputCancelled": {
+      "properties": {
+        "response_id": {
+          "title": "Response Id",
+          "type": "string"
+        },
+        "generation_id": {
+          "title": "Generation Id",
+          "type": "integer"
+        },
+        "reason": {
+          "enum": [
+            "barge_in",
+            "superseded",
+            "session_ended",
+            "error"
+          ],
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "response_id",
+        "generation_id",
+        "reason"
+      ],
+      "title": "AudioOutputCancelled",
+      "type": "object"
+    },
+    "AudioOutputEnded": {
+      "properties": {
+        "response_id": {
+          "title": "Response Id",
+          "type": "string"
+        },
+        "generation_id": {
+          "title": "Generation Id",
+          "type": "integer"
+        },
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "response_id",
+        "generation_id",
+        "duration_ms"
+      ],
+      "title": "AudioOutputEnded",
+      "type": "object"
+    },
+    "AudioOutputStarted": {
+      "properties": {
+        "response_id": {
+          "title": "Response Id",
+          "type": "string"
+        },
+        "generation_id": {
+          "title": "Generation Id",
+          "type": "integer"
+        },
+        "format": {
+          "$ref": "#/$defs/AudioFormat"
+        }
+      },
+      "required": [
+        "response_id",
+        "generation_id",
+        "format"
+      ],
+      "title": "AudioOutputStarted",
+      "type": "object"
+    },
+    "AudioStart": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "audio.start",
+          "title": "Type",
+          "type": "string"
+        },
+        "format": {
+          "$ref": "#/$defs/AudioFormat"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "AudioStart",
+      "type": "object"
+    },
+    "AudioStop": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "audio.stop",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "AudioStop",
+      "type": "object"
+    },
+    "Citation": {
+      "properties": {
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "locator": {
+          "default": "",
+          "title": "Locator",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        }
+      },
+      "required": [
+        "source_id"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "ConsentState": {
+      "additionalProperties": false,
+      "description": "Recorded per session. Listener mode refuses to start audio without it.",
+      "properties": {
+        "listening_consent": {
+          "default": false,
+          "title": "Listening Consent",
+          "type": "boolean"
+        },
+        "recording_consent": {
+          "default": false,
+          "title": "Recording Consent",
+          "type": "boolean"
+        },
+        "granted_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Granted By"
+        },
+        "granted_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Granted At"
+        }
+      },
+      "title": "ConsentState",
+      "type": "object"
+    },
+    "ErrorPayload": {
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "retryable": {
+          "default": false,
+          "title": "Retryable",
+          "type": "boolean"
+        },
+        "component": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Component"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ErrorPayload",
+      "type": "object"
+    },
+    "EventEnvelope": {
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "event_type": {
+          "title": "Event Type",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "organization_id": {
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "conversation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conversation Id"
+        },
+        "turn_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Turn Id"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        },
+        "sequence": {
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "trace_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trace Id"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        }
+      },
+      "required": [
+        "event_id",
+        "event_type",
+        "organization_id",
+        "project_id",
+        "session_id",
+        "sequence",
+        "source"
+      ],
+      "title": "EventEnvelope",
+      "type": "object"
+    },
+    "KeyFinding": {
+      "properties": {
+        "claim": {
+          "title": "Claim",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim"
+      ],
+      "title": "KeyFinding",
+      "type": "object"
+    },
+    "ListenerInsight": {
+      "properties": {
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "topics": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Topics",
+          "type": "array"
+        },
+        "action_items": {
+          "items": {
+            "$ref": "#/$defs/ActionItem"
+          },
+          "title": "Action Items",
+          "type": "array"
+        },
+        "coaching": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Coaching",
+          "type": "array"
+        },
+        "window_start_seq": {
+          "default": 0,
+          "title": "Window Start Seq",
+          "type": "integer"
+        },
+        "window_end_seq": {
+          "default": 0,
+          "title": "Window End Seq",
+          "type": "integer"
+        },
+        "final": {
+          "default": false,
+          "title": "Final",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "summary"
+      ],
+      "title": "ListenerInsight",
+      "type": "object"
+    },
+    "ListenerInsightPayload": {
+      "properties": {
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "topics": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Topics",
+          "type": "array"
+        },
+        "action_items": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Action Items",
+          "type": "array"
+        },
+        "coaching": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Coaching",
+          "type": "array"
+        },
+        "final": {
+          "default": false,
+          "title": "Final",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "summary"
+      ],
+      "title": "ListenerInsightPayload",
+      "type": "object"
+    },
+    "Ping": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "ping",
+          "title": "Type",
+          "type": "string"
+        },
+        "t": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "T"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "Ping",
+      "type": "object"
+    },
+    "PlaybackProgress": {
+      "additionalProperties": false,
+      "description": "How much of a response the user actually heard. Lets an interrupted turn\nbe stored with only the spoken part (spec \u00a78.3 step 5).",
+      "properties": {
+        "type": {
+          "const": "playback.progress",
+          "title": "Type",
+          "type": "string"
+        },
+        "response_id": {
+          "title": "Response Id",
+          "type": "string"
+        },
+        "generation_id": {
+          "title": "Generation Id",
+          "type": "integer"
+        },
+        "played_ms": {
+          "minimum": 0,
+          "title": "Played Ms",
+          "type": "integer"
+        },
+        "ended": {
+          "default": false,
+          "title": "Ended",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "response_id",
+        "generation_id",
+        "played_ms"
+      ],
+      "title": "PlaybackProgress",
+      "type": "object"
+    },
+    "ReasoningResult": {
+      "properties": {
+        "answer": {
+          "title": "Answer",
+          "type": "string"
+        },
+        "key_findings": {
+          "items": {
+            "$ref": "#/$defs/KeyFinding"
+          },
+          "title": "Key Findings",
+          "type": "array"
+        },
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "suggested_follow_up": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Suggested Follow Up"
+        },
+        "data": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Data"
+        },
+        "suggested_actions": {
+          "items": {
+            "$ref": "#/$defs/SuggestedAction"
+          },
+          "title": "Suggested Actions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "title": "ReasoningResult",
+      "type": "object"
+    },
+    "RecordingConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        }
+      },
+      "title": "RecordingConfig",
+      "type": "object"
+    },
+    "SessionConnected": {
+      "properties": {
+        "participant_id": {
+          "title": "Participant Id",
+          "type": "string"
+        },
+        "role": {
+          "default": "user",
+          "title": "Role",
+          "type": "string"
+        },
+        "resumed": {
+          "default": false,
+          "title": "Resumed",
+          "type": "boolean"
+        },
+        "replayed_from": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Replayed From"
+        }
+      },
+      "required": [
+        "participant_id"
+      ],
+      "title": "SessionConnected",
+      "type": "object"
+    },
+    "SessionCreateRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "title": "Project Id",
+          "type": "string"
+        },
+        "agent_id": {
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "channel": {
+          "default": "web",
+          "enum": [
+            "web",
+            "mobile",
+            "phone"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "mode": {
+          "$ref": "#/$defs/SessionMode",
+          "default": "hybrid"
+        },
+        "voice": {
+          "$ref": "#/$defs/VoiceSelection"
+        },
+        "context": {
+          "additionalProperties": true,
+          "title": "Context",
+          "type": "object"
+        },
+        "recording": {
+          "$ref": "#/$defs/RecordingConfig"
+        },
+        "consent": {
+          "$ref": "#/$defs/ConsentState"
+        },
+        "participant_identity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Participant Identity"
+        }
+      },
+      "required": [
+        "project_id",
+        "agent_id"
+      ],
+      "title": "SessionCreateRequest",
+      "type": "object"
+    },
+    "SessionCreateResponse": {
+      "properties": {
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "conversation_id": {
+          "title": "Conversation Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/SessionStatus"
+        },
+        "mode": {
+          "$ref": "#/$defs/SessionMode"
+        },
+        "effective_mode": {
+          "$ref": "#/$defs/SessionMode"
+        },
+        "fallback_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fallback Reason"
+        },
+        "transport": {
+          "$ref": "#/$defs/TransportInfo"
+        },
+        "client_token": {
+          "title": "Client Token",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "conversation_id",
+        "status",
+        "mode",
+        "effective_mode",
+        "transport",
+        "client_token",
+        "expires_at"
+      ],
+      "title": "SessionCreateResponse",
+      "type": "object"
+    },
+    "SessionCreated": {
+      "properties": {
+        "mode": {
+          "title": "Mode",
+          "type": "string"
+        },
+        "effective_mode": {
+          "title": "Effective Mode",
+          "type": "string"
+        },
+        "channel": {
+          "title": "Channel",
+          "type": "string"
+        },
+        "fallback_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fallback Reason"
+        }
+      },
+      "required": [
+        "mode",
+        "effective_mode",
+        "channel"
+      ],
+      "title": "SessionCreated",
+      "type": "object"
+    },
+    "SessionEnded": {
+      "properties": {
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "title": "SessionEnded",
+      "type": "object"
+    },
+    "SessionJoin": {
+      "additionalProperties": false,
+      "description": "First message on every connection. Authenticates and (re)joins the session.",
+      "properties": {
+        "type": {
+          "const": "session.join",
+          "title": "Type",
+          "type": "string"
+        },
+        "token": {
+          "title": "Token",
+          "type": "string"
+        },
+        "last_sequence": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Sequence"
+        }
+      },
+      "required": [
+        "type",
+        "token"
+      ],
+      "title": "SessionJoin",
+      "type": "object"
+    },
+    "SessionMode": {
+      "enum": [
+        "cascaded",
+        "native_v2v",
+        "hybrid",
+        "listener"
+      ],
+      "title": "SessionMode",
+      "type": "string"
+    },
+    "SessionStatus": {
+      "enum": [
+        "created",
+        "connecting",
+        "active",
+        "reconnecting",
+        "ending",
+        "completed",
+        "failed"
+      ],
+      "title": "SessionStatus",
+      "type": "string"
+    },
+    "SessionView": {
+      "properties": {
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": "string"
+        },
+        "agent_id": {
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "agent_version": {
+          "title": "Agent Version",
+          "type": "integer"
+        },
+        "conversation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Conversation Id"
+        },
+        "channel": {
+          "title": "Channel",
+          "type": "string"
+        },
+        "transport": {
+          "title": "Transport",
+          "type": "string"
+        },
+        "mode": {
+          "$ref": "#/$defs/SessionMode"
+        },
+        "effective_mode": {
+          "$ref": "#/$defs/SessionMode"
+        },
+        "status": {
+          "$ref": "#/$defs/SessionStatus"
+        },
+        "provider_refs": {
+          "additionalProperties": true,
+          "title": "Provider Refs",
+          "type": "object"
+        },
+        "context": {
+          "additionalProperties": true,
+          "title": "Context",
+          "type": "object"
+        },
+        "consent": {
+          "additionalProperties": true,
+          "title": "Consent",
+          "type": "object"
+        },
+        "recording_enabled": {
+          "title": "Recording Enabled",
+          "type": "boolean"
+        },
+        "last_sequence": {
+          "title": "Last Sequence",
+          "type": "integer"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "activated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Activated At"
+        },
+        "ended_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ended At"
+        },
+        "end_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "End Reason"
+        }
+      },
+      "required": [
+        "session_id",
+        "organization_id",
+        "project_id",
+        "agent_id",
+        "agent_version",
+        "conversation_id",
+        "channel",
+        "transport",
+        "mode",
+        "effective_mode",
+        "status",
+        "provider_refs",
+        "context",
+        "consent",
+        "recording_enabled",
+        "last_sequence",
+        "created_at",
+        "activated_at",
+        "ended_at",
+        "end_reason"
+      ],
+      "title": "SessionView",
+      "type": "object"
+    },
+    "SpeakerDetected": {
+      "properties": {
+        "speaker_label": {
+          "title": "Speaker Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "speaker_label"
+      ],
+      "title": "SpeakerDetected",
+      "type": "object"
+    },
+    "SpeechStarted": {
+      "properties": {
+        "during_agent_speech": {
+          "default": false,
+          "title": "During Agent Speech",
+          "type": "boolean"
+        }
+      },
+      "title": "SpeechStarted",
+      "type": "object"
+    },
+    "SpeechStopped": {
+      "properties": {
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "duration_ms"
+      ],
+      "title": "SpeechStopped",
+      "type": "object"
+    },
+    "SuggestedAction": {
+      "description": "A UI action the reasoning agent proposes. The Voice Agent's action router\nvalidates it against the project action schema before anything reaches the client.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "SuggestedAction",
+      "type": "object"
+    },
+    "TaskCancel": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "task.cancel",
+          "title": "Type",
+          "type": "string"
+        },
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "task_id"
+      ],
+      "title": "TaskCancel",
+      "type": "object"
+    },
+    "TaskCancelled": {
+      "properties": {
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "task_version": {
+          "title": "Task Version",
+          "type": "integer"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "kind": {
+          "default": "research",
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "reason": {
+          "default": "user_requested",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "task_version",
+        "status"
+      ],
+      "title": "TaskCancelled",
+      "type": "object"
+    },
+    "TaskCompleted": {
+      "properties": {
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "task_version": {
+          "title": "Task Version",
+          "type": "integer"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "kind": {
+          "default": "research",
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "result": {
+          "additionalProperties": true,
+          "title": "Result",
+          "type": "object"
+        },
+        "duration_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Ms"
+        }
+      },
+      "required": [
+        "task_id",
+        "task_version",
+        "status",
+        "result"
+      ],
+      "title": "TaskCompleted",
+      "type": "object"
+    },
+    "TaskFailed": {
+      "properties": {
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "task_version": {
+          "title": "Task Version",
+          "type": "integer"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "kind": {
+          "default": "research",
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "error": {
+          "additionalProperties": true,
+          "title": "Error",
+          "type": "object"
+        }
+      },
+      "required": [
+        "task_id",
+        "task_version",
+        "status",
+        "error"
+      ],
+      "title": "TaskFailed",
+      "type": "object"
+    },
+    "TaskLifecycle": {
+      "properties": {
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "task_version": {
+          "title": "Task Version",
+          "type": "integer"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "kind": {
+          "default": "research",
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        }
+      },
+      "required": [
+        "task_id",
+        "task_version",
+        "status"
+      ],
+      "title": "TaskLifecycle",
+      "type": "object"
+    },
+    "TaskProgress": {
+      "properties": {
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "task_version": {
+          "title": "Task Version",
+          "type": "integer"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "kind": {
+          "default": "research",
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "step": {
+          "title": "Step",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "percent": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Percent"
+        }
+      },
+      "required": [
+        "task_id",
+        "task_version",
+        "status",
+        "step",
+        "message"
+      ],
+      "title": "TaskProgress",
+      "type": "object"
+    },
+    "TaskStatus": {
+      "enum": [
+        "queued",
+        "running",
+        "waiting_for_tool",
+        "cancellation_requested",
+        "completed",
+        "failed",
+        "cancelled"
+      ],
+      "title": "TaskStatus",
+      "type": "string"
+    },
+    "TaskSuperseded": {
+      "description": "A result arrived for a version that is no longer current. It is recorded, never spoken.",
+      "properties": {
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "stale_version": {
+          "title": "Stale Version",
+          "type": "integer"
+        },
+        "current_version": {
+          "title": "Current Version",
+          "type": "integer"
+        },
+        "discarded_event_type": {
+          "title": "Discarded Event Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "stale_version",
+        "current_version",
+        "discarded_event_type"
+      ],
+      "title": "TaskSuperseded",
+      "type": "object"
+    },
+    "TaskView": {
+      "properties": {
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "conversation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Conversation Id"
+        },
+        "parent_turn_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent Turn Id"
+        },
+        "parent_task_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent Task Id"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        },
+        "status": {
+          "$ref": "#/$defs/TaskStatus"
+        },
+        "priority": {
+          "title": "Priority",
+          "type": "string"
+        },
+        "input": {
+          "additionalProperties": true,
+          "title": "Input",
+          "type": "object"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Result"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error"
+        },
+        "progress": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Progress"
+        },
+        "idempotency_key": {
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "correlation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Correlation Id"
+        },
+        "deadline_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Deadline At"
+        },
+        "attempts": {
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Started At"
+        },
+        "completed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Completed At"
+        }
+      },
+      "required": [
+        "task_id",
+        "session_id",
+        "conversation_id",
+        "parent_turn_id",
+        "parent_task_id",
+        "kind",
+        "version",
+        "status",
+        "priority",
+        "input",
+        "result",
+        "error",
+        "progress",
+        "idempotency_key",
+        "correlation_id",
+        "deadline_at",
+        "attempts",
+        "created_at",
+        "started_at",
+        "completed_at"
+      ],
+      "title": "TaskView",
+      "type": "object"
+    },
+    "TextInput": {
+      "additionalProperties": false,
+      "description": "A typed user turn. Same path as a final transcript; used for accessibility and tests.",
+      "properties": {
+        "type": {
+          "const": "text.input",
+          "title": "Type",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "title": "TextInput",
+      "type": "object"
+    },
+    "ToolEvent": {
+      "properties": {
+        "tool_execution_id": {
+          "title": "Tool Execution Id",
+          "type": "string"
+        },
+        "tool_name": {
+          "title": "Tool Name",
+          "type": "string"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        },
+        "requires_approval": {
+          "default": false,
+          "title": "Requires Approval",
+          "type": "boolean"
+        },
+        "arguments_summary": {
+          "additionalProperties": true,
+          "title": "Arguments Summary",
+          "type": "object"
+        },
+        "result_summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Result Summary"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "duration_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Ms"
+        }
+      },
+      "required": [
+        "tool_execution_id",
+        "tool_name"
+      ],
+      "title": "ToolEvent",
+      "type": "object"
+    },
+    "Transcript": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "language": {
+          "default": "en",
+          "title": "Language",
+          "type": "string"
+        },
+        "is_final": {
+          "title": "Is Final",
+          "type": "boolean"
+        },
+        "speaker_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speaker Label"
+        },
+        "stt_latency_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stt Latency Ms"
+        }
+      },
+      "required": [
+        "text",
+        "is_final"
+      ],
+      "title": "Transcript",
+      "type": "object"
+    },
+    "TransportError": {
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "retryable": {
+          "default": false,
+          "title": "Retryable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "TransportError",
+      "type": "object"
+    },
+    "TransportInfo": {
+      "properties": {
+        "type": {
+          "const": "websocket",
+          "default": "websocket",
+          "title": "Type",
+          "type": "string"
+        },
+        "connection_url": {
+          "title": "Connection Url",
+          "type": "string"
+        },
+        "input_format": {
+          "$ref": "#/$defs/AudioFormat",
+          "default": {
+            "encoding": "pcm16",
+            "sample_rate": 16000,
+            "channels": 1,
+            "frame_ms": 20
+          }
+        },
+        "output_format": {
+          "$ref": "#/$defs/AudioFormat",
+          "default": {
+            "encoding": "pcm16",
+            "sample_rate": 24000,
+            "channels": 1,
+            "frame_ms": 40
+          }
+        }
+      },
+      "required": [
+        "connection_url"
+      ],
+      "title": "TransportInfo",
+      "type": "object"
+    },
+    "TurnCompleted": {
+      "properties": {
+        "role": {
+          "enum": [
+            "user",
+            "assistant"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "status": {
+          "default": "completed",
+          "enum": [
+            "completed",
+            "interrupted"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "metrics": {
+          "$ref": "#/$defs/TurnMetrics"
+        }
+      },
+      "required": [
+        "role",
+        "text"
+      ],
+      "title": "TurnCompleted",
+      "type": "object"
+    },
+    "TurnMetrics": {
+      "properties": {
+        "endpoint_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Endpoint Ms"
+        },
+        "stt_final_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stt Final Ms"
+        },
+        "llm_first_token_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Llm First Token Ms"
+        },
+        "tts_first_audio_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tts First Audio Ms"
+        },
+        "time_to_first_audio_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time To First Audio Ms"
+        },
+        "total_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Ms"
+        }
+      },
+      "title": "TurnMetrics",
+      "type": "object"
+    },
+    "TurnStarted": {
+      "properties": {
+        "role": {
+          "enum": [
+            "user",
+            "assistant"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "title": "TurnStarted",
+      "type": "object"
+    },
+    "VoiceSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "default": "configured_default",
+          "title": "Provider",
+          "type": "string"
+        },
+        "voice": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Voice"
+        },
+        "language": {
+          "default": "en",
+          "title": "Language",
+          "type": "string"
+        }
+      },
+      "title": "VoiceSelection",
+      "type": "object"
+    }
+  }
+}
